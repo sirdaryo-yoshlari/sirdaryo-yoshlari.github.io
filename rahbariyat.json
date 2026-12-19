@@ -4,7 +4,7 @@
       "fio": "Dehqonov Rustam Odiljon oʻgʻli",
       "qisqa": "Bo‘lim boshlig‘i",
       "lavozim": "O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi boshlig‘i",
-      "rasm": "dehqonov.jpg",
+      "rasm": "img/rasm/1797661304960.jpg",
       "malumot": [
         {
           "nomi": "Ma’lumoti",
@@ -21,6 +21,10 @@
         {
           "nomi": "Lavozimda",
           "qiymat": "2024-yildan"
+        },
+        {
+          "nomi": "Davlat mukofoti",
+          "qiymat": "“O‘zbekiston Respublikasi mustaqilligining 35 yilligi” esdalik nishoni"
         }
       ],
       "mehnat": [
@@ -54,7 +58,7 @@
       "fio": "Azimboyev Azizbek Abdumurod oʻgʻli",
       "qisqa": "Bosh mutaxassis",
       "lavozim": "Sirdaryo tumani hokimligi mahallalardagi yoshlar yetakchilari bilan ishlash, yoshlarning bo‘sh vaqtini mazmunli tashkil etish, xotin-qizlar faolligini oshirish bo‘yicha bosh mutaxassis",
-      "rasm": "azimboyev.jpg",
+      "rasm": "img/rasm/1797661709426.jpg",
       "malumot": [
         {
           "nomi": "Ma’lumoti",
@@ -66,11 +70,15 @@
         },
         {
           "nomi": "Davlat mukofoti",
-          "qiymat": "“O‘zbekiston” ko‘krak nishoni"
+          "qiymat": "“O‘zbekiston belgisi” ko‘krak nishoni"
         },
         {
           "nomi": "Lavozimda",
-          "qiymat": "2026-yil 12-iyundan"
+          "qiymat": "2026-yildan"
+        },
+        {
+          "nomi": "Chet tillari",
+          "qiymat": "Turk tili, ingliz tili"
         }
       ],
       "mehnat": [
