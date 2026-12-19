@@ -290,6 +290,9 @@ footer{background:linear-gradient(135deg,#0b2f6e,#0f3b85 60%,#1c56b4);border-rad
   .menu nav.open{display:flex}.menu .wrap{position:relative;justify-content:flex-end}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.langsel{border:1px solid #333;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;margin-top:4px;background:#fff;color:#222;cursor:pointer}
+.langsel.mob{display:none;margin:0}
+@media(max-width:1000px){.langsel.mob{display:block}}
 </style>
 </head>
 <body>
@@ -305,13 +308,14 @@ footer{background:linear-gradient(135deg,#0b2f6e,#0f3b85 60%,#1c56b4);border-rad
 <div class="top"><div class="wrap">
   <a class="tag" href="https://gov.uz/oz/yoshlar" target="_blank" rel="noopener">Yoshlar ishlari agentligi <span>›</span></a>
   <div class="mid"><img src="emblem.png" alt="Gerb"><div class="bar"></div><div class="nm">Sirdaryo yoshlari<br><small style="color:#69707d;font-size:13px">Sirdaryo tumani yoshlar ishlari bo‘limi</small></div></div>
-  <div class="rt"><div class="clock"><b id="clk">--:--:--</b><span id="dt"></span><br><span class="lang">O‘zbekcha</span></div></div>
+  <div class="rt"><div class="clock"><b id="clk">--:--:--</b><span id="dt"></span><br><select class="langsel notr" aria-label="Til"><option value="uz">O‘zbekcha</option><option value="uzc">Ўзбекча</option><option value="ru">Русский</option><option value="en">English</option></select></div></div>
 </div></div>
 
 <div class="hdr" id="bosh"><div class="wrap">
   <img src="emblem.png" alt="">
   <div class="org">O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi</div>
   <div class="sp"></div>
+  <select class="langsel notr mob" aria-label="Til"><option value="uz">O‘zbekcha</option><option value="uzc">Ўзбекча</option><option value="ru">Русский</option><option value="en">English</option></select>
   <a href="#yetakchilar" title="Qidirish"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
   <div class="phone"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><div><small>Ishonch telefoni</small>1093</div></div>
 </div></div>
@@ -346,31 +350,31 @@ footer{background:linear-gradient(135deg,#0b2f6e,#0f3b85 60%,#1c56b4);border-rad
     </div>
   </div>
 </div></div>
-<div class="wrap ticker"><div class="in"><div class="run" id="tick"><span>Sirdaryo tumani yoshlar ishlari bo‘limining rasmiy sayti</span></div></div></div>
+<div class="wrap ticker"><div class="in"><div class="run dyn" id="tick"><span>Sirdaryo tumani yoshlar ishlari bo‘limining rasmiy sayti</span></div></div></div>
 
 <section id="yangiliklar"><div class="wrap">
   <div class="h"><h2>Yangiliklar</h2>
     <div class="soc"><a href="https://t.me/" target="_blank" rel="noopener" title="Telegram">✈</a><a href="https://instagram.com/" target="_blank" rel="noopener" title="Instagram">◎</a><a href="https://youtube.com/" target="_blank" rel="noopener" title="YouTube">▶</a></div>
   </div>
-  <div class="news" id="news"></div>
+  <div class="news dyn" id="news"></div>
 </div></section>
 
 <section id="qabul"><div class="wrap two">
   <div>
     <div class="h"><h2>Sayyor qabul kunlari</h2></div>
-    <div class="nextbox" id="nextbox"><small>Navbatdagi sayyor qabul</small><h3 id="nDate">—</h3><div id="nInfo"></div><div class="cd" id="cd"></div></div>
+    <div class="nextbox" id="nextbox"><small>Navbatdagi sayyor qabul</small><h3 id="nDate">—</h3><div id="nInfo" class="dyn"></div><div class="cd" id="cd"></div></div>
     <p style="color:var(--muted);font-size:13.5px">Bo‘lim rahbariyati belgilangan sanalarda mahallalarga chiqib, yoshlar va ularning ota-onalarini shaxsan qabul qiladi.</p>
   </div>
   <div>
     <div class="h"><h2>Qabul taqvimi</h2></div>
     <div class="tabs" id="qtabs"><button class="on" data-f="up">Kelgusi</button><button data-f="all">Barchasi</button><button data-f="past">O‘tgan</button></div>
-    <div id="qlist"></div>
+    <div id="qlist" class="dyn"></div>
   </div>
 </div></section>
 
 <section id="rahbariyat"><div class="wrap">
   <div class="h"><h2>Rahbariyat</h2></div>
-  <div id="leaders"></div>
+  <div id="leaders" class="dyn"></div>
 </div></section>
 
 <section id="yetakchilar"><div class="wrap">
@@ -378,7 +382,7 @@ footer{background:linear-gradient(135deg,#0b2f6e,#0f3b85 60%,#1c56b4);border-rad
     <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Mahalla yoki F.I.Sh. bo‘yicha qidirish"></div>
   </div>
   <p id="ycount" style="color:var(--muted);font-size:13px;margin:-10px 0 14px"></p>
-  <div class="ygrid" id="ygrid"></div>
+  <div class="ygrid dyn" id="ygrid"></div>
 </div></section>
 
 <section id="faoliyat"><div class="wrap">
@@ -400,7 +404,7 @@ footer{background:linear-gradient(135deg,#0b2f6e,#0f3b85 60%,#1c56b4);border-rad
       <p>Yoshlarga oid davlat siyosatini mahalla darajasida amalga oshirish va yoshlarni har tomonlama qo‘llab-quvvatlash.</p>
     </div>
     <div><h5>Bog‘lanish</h5><ul>
-      <li>📍 <span id="aAdr"></span></li><li>☎ <span id="aTel"></span></li><li>✆ Ishonch telefoni: 1093</li><li>✉ <span id="aMail"></span></li><li>🕘 <span id="aVaqt"></span></li></ul></div>
+      <li class="dyn">📍 <span id="aAdr"></span></li><li class="dyn">☎ <span id="aTel"></span></li><li>✆ Ishonch telefoni: 1093</li><li>✉ <span id="aMail"></span></li><li class="dyn">🕘 <span id="aVaqt"></span></li></ul></div>
     <div><h5>Foydali havolalar</h5><ul>
       <li><a href="https://president.uz" target="_blank" rel="noopener">O‘zbekiston Prezidenti rasmiy sayti</a></li>
       <li><a href="https://gov.uz/oz/yoshlar" target="_blank" rel="noopener">Yoshlar ishlari agentligi</a></li>
@@ -410,18 +414,88 @@ footer{background:linear-gradient(135deg,#0b2f6e,#0f3b85 60%,#1c56b4);border-rad
   <div class="bot"><div class="wrap"><span>© <span id="yr"></span> Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi</span><span>Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart</span></div></div>
 </footer>
 
-<div class="modal" id="modal"><div class="mb"><button class="x" id="mx" aria-label="Yopish">×</button><img id="mImg" alt=""><div class="c"><div id="mNo" style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase"></div><h3 id="mName"></h3><dl id="mDl"></dl></div></div></div>
+<div class="modal" id="modal"><div class="mb"><button class="x" id="mx" aria-label="Yopish">×</button><img id="mImg" alt=""><div class="c"><div id="mNo" class="dyn" style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase"></div><h3 id="mName" class="dyn"></h3><dl id="mDl" class="dyn"></dl></div></div></div>
 <button class="totop" id="totop" aria-label="Yuqoriga">↑</button>
 
 <script>
+/* ===== i18n ===== */
+let LANG='uz';try{LANG=localStorage.getItem('lang')||'uz'}catch(e){}
+if(!['uz','uzc','ru','en'].includes(LANG))LANG='uz';
+const TB={
+ uz:{oy:["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],oyq:["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"],hafta:["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"],
+  fmt:(d,o)=>`${d.getDate()}-${o[d.getMonth()]} ${d.getFullYear()}-yil`,cd:['kun','soat','daqiqa','soniya'],next:'Navbatdagi',past:'O‘tkazildi',jami:n=>`Jami: ${n} ta yetakchi`,mfy:m=>`«${m}» MFY`,
+  tick:(d,v,j)=>[`Navbatdagi sayyor qabul: ${d}, ${v} — ${j}`,'Ishonch telefoni: 1093','Mahallangiz yoshlar yetakchisi bilan bevosita bog‘laning'],soon:'Tez orada e’lon qilinadi',
+  m1:'Lavozimi',m1v:m=>`«${m}» mahallasi yoshlar yetakchisi`,m2:'Ma’lumoti va mutaxassisligi',m3:'Telefon',mno:(n,m)=>`${n}. «${m}» mahalla fuqarolar yig‘ini`,none:'Ma’lumot yo‘q',nonews:'Yangi xabarlar tez orada joylanadi.',title:'Sirdaryo yoshlari — Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi'},
+ ru:{oy:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],oyq:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],hafta:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
+  fmt:(d,o)=>`${d.getDate()} ${o[d.getMonth()]} ${d.getFullYear()} г.`,cd:['дней','часов','минут','секунд'],next:'Ближайший',past:'Проведён',jami:n=>`Всего: ${n} лидеров`,mfy:m=>`Махалля «${m}»`,
+  tick:(d,v,j)=>[`Ближайший выездной приём: ${d}, ${v} — ${j}`,'Телефон доверия: 1093','Свяжитесь с молодёжным лидером своей махалли'],soon:'Будет объявлено в ближайшее время',
+  m1:'Должность',m1v:m=>`Молодёжный лидер махалли «${m}»`,m2:'Образование и специальность',m3:'Телефон',mno:(n,m)=>`${n}. Сход граждан махалли «${m}»`,none:'Нет данных',nonews:'Новости скоро появятся.',title:'Молодёжь Сырдарьи — Сырдарьинский районный отдел Агентства по делам молодёжи'},
+ en:{oy:["January","February","March","April","May","June","July","August","September","October","November","December"],oyq:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],hafta:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  fmt:(d,o)=>`${d.getDate()} ${o[d.getMonth()]} ${d.getFullYear()}`,cd:['days','hours','min','sec'],next:'Next',past:'Held',jami:n=>`Total: ${n} leaders`,mfy:m=>`${m} mahalla`,
+  tick:(d,v,j)=>[`Next field reception: ${d}, ${v} — ${j}`,'Hotline: 1093','Contact your mahalla youth leader directly'],soon:'To be announced soon',
+  m1:'Position',m1v:m=>`Youth leader of ${m} mahalla`,m2:'Education and specialty',m3:'Phone',mno:(n,m)=>`${n}. ${m} mahalla citizens’ assembly`,none:'No data',nonews:'News will be posted soon.',title:'Sirdaryo Youth — Sirdaryo District Department of the Youth Affairs Agency'}
+};
+TB.uzc=TB.uz;
+const D2={ru:{},en:{}};
+[["Yoshlar ishlari agentligi","Агентство по делам молодёжи","Youth Affairs Agency"],
+["Sirdaryo yoshlari","Молодёжь Сырдарьи","Sirdaryo Youth"],
+["Sirdaryo tumani yoshlar ishlari bo‘limi","Отдел по делам молодёжи Сырдарьинского района","Sirdaryo District Youth Affairs Department"],
+["O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi","Сырдарьинский районный отдел Агентства по делам молодёжи Республики Узбекистан","Sirdaryo District Department of the Youth Affairs Agency of the Republic of Uzbekistan"],
+["Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi","Сырдарьинский районный отдел Агентства по делам молодёжи","Sirdaryo District Department, Youth Affairs Agency"],
+["Ishonch telefoni","Телефон доверия","Hotline"],["ishonch telefoni","телефон доверия","hotline"],["✆ Ishonch telefoni: 1093","✆ Телефон доверия: 1093","✆ Hotline: 1093"],
+["Bosh sahifa","Главная","Home"],["Yangiliklar","Новости","News"],["Sayyor qabul","Выездной приём","Field reception"],["Rahbariyat","Руководство","Leadership"],["Mahalla yetakchilari","Лидеры махаллей","Mahalla leaders"],["Faoliyat","Деятельность","Activities"],["Bog‘lanish","Контакты","Contacts"],
+["Rasmiy sayt · Sirdaryo tumani","Официальный сайт · Сырдарьинский район","Official website · Sirdaryo district"],
+["Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi — 38 ta mahallada yoshlar bandligi, ta’limi, tadbirkorligi va bo‘sh vaqtini mazmunli tashkil etish uchun.","Сырдарьинский районный отдел Агентства по делам молодёжи — занятость, образование, предпринимательство и содержательный досуг молодёжи в 38 махаллях.","Sirdaryo District Department of the Youth Affairs Agency — youth employment, education, entrepreneurship and meaningful leisure in 38 mahallas."],
+["📅 Sayyor qabul jadvali","📅 График выездных приёмов","📅 Reception schedule"],["Yetakchingizni toping →","Найдите своего лидера →","Find your leader →"],
+["mahalla","махаллей","mahallas"],["yoshlar yetakchisi","молодёжных лидеров","youth leaders"],["rejadagi sayyor qabul","запланированных приёмов","scheduled receptions"],
+["Sayyor qabul kunlari","Дни выездного приёма","Field reception days"],["Qabul taqvimi","Календарь приёмов","Reception calendar"],["Kelgusi","Предстоящие","Upcoming"],["Barchasi","Все","All"],["O‘tgan","Прошедшие","Past"],["Navbatdagi sayyor qabul","Ближайший выездной приём","Next field reception"],
+["Bo‘lim rahbariyati belgilangan sanalarda mahallalarga chiqib, yoshlar va ularning ota-onalarini shaxsan qabul qiladi.","Руководство отдела в установленные дни выезжает в махалли и лично принимает молодёжь и их родителей.","On scheduled days the department’s leadership visits mahallas and personally receives young people and their parents."],
+["Mahalla yoshlar yetakchilari","Молодёжные лидеры махаллей","Mahalla youth leaders"],["Faoliyat yo‘nalishlari","Направления деятельности","Areas of activity"],["Sayyor qabullar","Выездные приёмы","Field receptions"],["Davlat xizmatlari","Государственные услуги","Public services"],["Yoshlarga oid qonun hujjatlari","Законодательство о молодёжи","Youth legislation"],["Virtual qabulxona","Виртуальная приёмная","Virtual reception"],
+["Yoshlarga oid davlat siyosatini mahalla darajasida amalga oshirish va yoshlarni har tomonlama qo‘llab-quvvatlash.","Реализация государственной молодёжной политики на уровне махалли и всесторонняя поддержка молодёжи.","Implementing state youth policy at the mahalla level and supporting young people in every way."],
+["Foydali havolalar","Полезные ссылки","Useful links"],["O‘zbekiston Prezidenti rasmiy sayti","Официальный сайт Президента Узбекистана","Official website of the President of Uzbekistan"],["Qonunchilik ma’lumotlari bazasi","Национальная база данных законодательства","National legislation database"],["Davlat xizmatlari portali","Портал государственных услуг","Public services portal"],
+["Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart","При использовании материалов ссылка на источник обязательна","Source attribution is required when using materials"],
+["Mehnat faoliyati","Трудовая деятельность","Work experience"],["Ma’lumoti","Образование","Education"],["Mutaxassisligi","Специальность","Specialty"],["Chet tillari","Иностранные языки","Foreign languages"],["Lavozimda","В должности","In office"],["Davlat mukofoti","Государственная награда","State award"],
+["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
+].forEach(([u,r,e])=>{D2.ru[u]=r;D2.en[u]=e});
+const PH={ru:'Поиск по махалле или Ф.И.О.',en:'Search by mahalla or name'};
+function lat2cyr(s){
+ const V='aeiouAEIOUoʻ';let o='';const n=s.length;
+ const ap=c=>/[ʻ‘’`']/.test(c);
+ const M={a:'а',b:'б',d:'д',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'с',w:'в'};
+ const cap=(r,a,b)=>{if(a===a.toLowerCase())return r;if(b&&b!==b.toLowerCase()&&/[a-z]/i.test(b))return r.toUpperCase();return r[0].toUpperCase()+r.slice(1)};
+ for(let i=0;i<n;i++){
+  const c=s[i],l=c.toLowerCase(),nx=s[i+1]||'',nl=nx.toLowerCase(),pv=i?s[i-1]:' ';
+  if((l==='o'||l==='g')&&ap(nx)){o+=cap(l==='o'?'ў':'ғ',c);i++;continue}
+  if(l==='s'&&nl==='h'){o+=cap('ш',c,nx);i++;continue}
+  if(l==='c'&&nl==='h'){o+=cap('ч',c,nx);i++;continue}
+  if(l==='y'&&'oaue'.includes(nl)&&nl){o+=cap({o:'ё',a:'я',u:'ю',e:'е'}[nl],c,nx);i++;continue}
+  if(l==='e'){const start=!/[a-zа-яўғқҳ]/i.test(pv);o+=cap(start?'э':'е',c);continue}
+  if(ap(c)){o+=/[a-z]/i.test(pv)&&/[a-z]/i.test(nx)?'ъ':c;continue}
+  if(M[l]){o+=cap(M[l],c);continue}
+  o+=c;
+ }
+ return o;
+}
+const SKIP=/https?:|@|\.(uz|com|io)\b/;
+function applyLang(root){
+ if(LANG==='uz')return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(t=>{const v=t.nodeValue,k=v.trim();if(!k||SKIP.test(k))return;const p=t.parentElement;if(!p||p.closest('script,style,.notr'))return;
+  if((LANG==='ru'||LANG==='en')&&D2[LANG][k]){t.nodeValue=v.replace(k,D2[LANG][k]);return}
+  if(LANG==='uzc'||(LANG==='ru'&&p.closest('.dyn')))t.nodeValue=lat2cyr(v);
+ });
+ if(root===document.body){document.querySelectorAll('input[placeholder]').forEach(i=>{if(PH[LANG])i.placeholder=PH[LANG];else if(LANG==='uzc')i.placeholder=lat2cyr(i.placeholder)})}
+}
+const T=TB[LANG];
+document.documentElement.lang={uz:'uz',uzc:'uz-Cyrl',ru:'ru',en:'en'}[LANG];
+document.title=LANG==='uzc'?lat2cyr(T.title):T.title;
+
 const EMBLEM="emblem.png";
-const OY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
-const OYQ=["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"];
-const HAFTA=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"];
+const OY=T.oy, OYQ=T.oyq, HAFTA=T.hafta;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const src=u=>u?String(u).replace(/^\//,''):'';
 const pd=s=>{const[a,b,c]=String(s).slice(0,10).split('-').map(Number);return new Date(a,b-1,c)};
-const fmt=d=>`${d.getDate()}-${OY[d.getMonth()]} ${d.getFullYear()}-yil`;
+const fmt=d=>T.fmt(d,OY);
 const dnum=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
 const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const $=id=>document.getElementById(id);
@@ -440,24 +514,24 @@ const RAHBAR=r.items||[], Y=y.items||[], A=a||{};
 /* news */
 const card=x=>{const d=pd(x.sana);return `<article class="nc"><div class="im">${x.rasm?`<img src="${esc(src(x.rasm))}" alt="">`:`<img class="wm" src="${EMBLEM}" alt="">`}</div>
 <div class="box"><div class="row1"><div class="dd"><b>${d.getDate()}</b><small>${OY[d.getMonth()]}</small></div><h3>${esc(x.sarlavha)}</h3></div><p>${esc(x.matn)}</p><div class="ft"><span>${dnum(d)}</span><span>${esc(x.teg||'Yangiliklar')}</span></div></div></article>`};
-$('news').innerHTML=NEWS.slice(0,2).map(card).join('')+`<div class="nlist">${NEWS.slice(2,7).map(x=>{const d=pd(x.sana);return `<div class="ni" title="${esc(x.matn)}"><div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${OYQ[d.getMonth()]}</small></div><h4>“${esc(x.sarlavha)}”</h4></div>`}).join('')||(NEWS.length<3?'<p style="color:var(--muted);font-size:13.5px">Yangi xabarlar tez orada joylanadi.</p>':'')}</div>`;
+$('news').innerHTML=NEWS.slice(0,2).map(card).join('')+`<div class="nlist">${NEWS.slice(2,7).map(x=>{const d=pd(x.sana);return `<div class="ni" title="${esc(x.matn)}"><div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${OYQ[d.getMonth()]}</small></div><h4>“${esc(x.sarlavha)}”</h4></div>`}).join('')||(NEWS.length<3?`<p style="color:var(--muted);font-size:13.5px">${T.nonews}</p>`:'')}</div>`;
 
 /* qabul */
 const nextQ=QABUL.find(x=>x.d>=today);
 $('hsQ').textContent=QABUL.filter(x=>x.d>=today).length;
 function drawQ(f){
   const L=QABUL.filter(x=>f==='all'||(f==='up'?x.d>=today:x.d<today)).slice(0,f==='up'?8:50);
-  $('qlist').innerHTML=L.map(x=>`<div class="ev ${x.d<today?'past':''} ${x===nextQ?'next':''}"><div class="d"><b>${String(x.d.getDate()).padStart(2,'0')}</b><small>${OYQ[x.d.getMonth()]}</small></div><div class="t"><b>${esc(x.joy)}</b><span>${HAFTA[x.d.getDay()]}, ${esc(x.vaqt)} · ${esc(x.kim)}</span></div>${x===nextQ?'<span class="bdg">Navbatdagi</span>':x.d<today?'<span class="bdg" style="color:#777;background:#eee">O‘tkazildi</span>':''}</div>`).join('')||'<p style="color:var(--muted)">Ma’lumot yo‘q</p>';
+  $('qlist').innerHTML=L.map(x=>`<div class="ev ${x.d<today?'past':''} ${x===nextQ?'next':''}"><div class="d"><b>${String(x.d.getDate()).padStart(2,'0')}</b><small>${OYQ[x.d.getMonth()]}</small></div><div class="t"><b>${esc(x.joy)}</b><span>${HAFTA[x.d.getDay()]}, ${esc(x.vaqt)} · ${esc(x.kim)}</span></div>${x===nextQ?`<span class="bdg">${T.next}</span>`:x.d<today?`<span class="bdg" style="color:#777;background:#eee">${T.past}</span>`:''}</div>`).join('')||`<p style="color:var(--muted)">${T.none}</p>`;
 }
-$('qtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('qtabs').children].forEach(c=>c.classList.toggle('on',c===b));drawQ(b.dataset.f)};
+$('qtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('qtabs').children].forEach(c=>c.classList.toggle('on',c===b));drawQ(b.dataset.f);applyLang($('qlist'))};
 drawQ('up');
 if(nextQ){
   $('nDate').textContent=fmt(nextQ.d);$('nInfo').innerHTML=`${esc(nextQ.joy)} · ${esc(nextQ.vaqt)}<br><span style="opacity:.8;font-size:13.5px">${esc(nextQ.kim)}</span>`;
-  $('tick').innerHTML=`<span>Navbatdagi sayyor qabul: ${fmt(nextQ.d)}, ${esc(nextQ.vaqt)} — ${esc(nextQ.joy)}</span><span>Ishonch telefoni: 1093</span><span>Mahallangiz yoshlar yetakchisi bilan bevosita bog‘laning</span>`;
-  const m=nextQ.vaqt.match(/(\d{1,2}):(\d{2})/),T=new Date(nextQ.d);if(m)T.setHours(+m[1],+m[2]);
-  const tk=()=>{let s=Math.max(0,(T-new Date())/1000);const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);
-    $('cd').innerHTML=[[D,'kun'],[H,'soat'],[M,'daqiqa'],[Math.floor(s%60),'soniya']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};tk();setInterval(tk,1000);
-}else{$('nDate').textContent='Tez orada e’lon qilinadi'}
+  $('tick').innerHTML=T.tick(fmt(nextQ.d),esc(nextQ.vaqt),esc(nextQ.joy)).map(s=>`<span>${s}</span>`).join('');
+  const m=nextQ.vaqt.match(/(\d{1,2}):(\d{2})/),TT=new Date(nextQ.d);if(m)TT.setHours(+m[1],+m[2]);
+  const tk=()=>{let s=Math.max(0,(TT-new Date())/1000);const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);
+    $('cd').innerHTML=[[D,LANG==='uzc'?lat2cyr(T.cd[0]):T.cd[0]],[H,LANG==='uzc'?lat2cyr(T.cd[1]):T.cd[1]],[M,LANG==='uzc'?lat2cyr(T.cd[2]):T.cd[2]],[Math.floor(s%60),LANG==='uzc'?lat2cyr(T.cd[3]):T.cd[3]]].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};tk();setInterval(tk,1000);
+}else{$('nDate').textContent=T.soon}
 
 /* rahbariyat */
 $('leaders').innerHTML=RAHBAR.map(x=>`<article class="staff"><div class="ph"><img src="${src(x.rasm)||EMBLEM}" alt="${esc(x.fio)}"></div><div class="inf">
@@ -468,19 +542,21 @@ $('leaders').innerHTML=RAHBAR.map(x=>`<article class="staff"><div class="ph"><im
 /* yetakchilar */
 const norm=s=>String(s).toLowerCase().replace(/['‘’ʻʼ`]/g,'');
 function drawY(q=''){q=norm(q);const L=Y.map((x,i)=>({...x,i})).filter(x=>!q||norm(x.fio+' '+x.mahalla).includes(q));
-  $('ycount').textContent=`Jami: ${L.length} ta yetakchi`;
-  $('ygrid').innerHTML=L.map(x=>`<article class="yc" data-i="${x.i}"><div class="ph"><img loading="lazy" src="${src(x.rasm)||EMBLEM}" alt="${esc(x.fio)}"><span class="no">${x.i+1}</span></div><div class="bd"><div class="mh">«${esc(x.mahalla)}» MFY</div><h3>${esc(x.fio)}</h3><div class="tel">☎ ${esc(x.telefon)}</div></div></article>`).join('')}
-drawY();$('q').oninput=e=>drawY(e.target.value);
+  $('ycount').textContent=T.jami(L.length);
+  $('ygrid').innerHTML=L.map(x=>`<article class="yc" data-i="${x.i}"><div class="ph"><img loading="lazy" src="${src(x.rasm)||EMBLEM}" alt="${esc(x.fio)}"><span class="no">${x.i+1}</span></div><div class="bd"><div class="mh">${esc(T.mfy(x.mahalla))}</div><h3>${esc(x.fio)}</h3><div class="tel">☎ ${esc(x.telefon)}</div></div></article>`).join('')}
+drawY();$('q').oninput=e=>{drawY(e.target.value);applyLang($('ygrid'))};
 const modal=$('modal');
 $('ygrid').onclick=e=>{const c=e.target.closest('.yc');if(!c)return;const x=Y[+c.dataset.i];
-  $('mImg').src=src(x.rasm)||EMBLEM;$('mNo').textContent=`${+c.dataset.i+1}. «${x.mahalla}» mahalla fuqarolar yig‘ini`;$('mName').textContent=x.fio;
-  $('mDl').innerHTML=`<div><dt>Lavozimi</dt><dd>«${esc(x.mahalla)}» mahallasi yoshlar yetakchisi</dd></div><div><dt>Ma’lumoti va mutaxassisligi</dt><dd>${esc(x.malumot)}</dd></div><div><dt>Telefon</dt><dd><a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--blue);font-weight:700">${esc(x.telefon)}</a></dd></div>`;
-  modal.classList.add('on')};
+  $('mImg').src=src(x.rasm)||EMBLEM;$('mNo').textContent=T.mno(+c.dataset.i+1,x.mahalla);$('mName').textContent=x.fio;
+  $('mDl').innerHTML=`<div><dt>${T.m1}</dt><dd>${esc(T.m1v(x.mahalla))}</dd></div><div><dt>${T.m2}</dt><dd>${esc(x.malumot)}</dd></div><div><dt>${T.m3}</dt><dd><a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--blue);font-weight:700">${esc(x.telefon)}</a></dd></div>`;
+  applyLang(modal);modal.classList.add('on')};
 modal.onclick=e=>{if(e.target===modal||e.target.id==='mx')modal.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+applyLang(document.body);
 reveal();
 }).catch(err=>{console.error(err);$('qlist').textContent='Ma’lumotlarni yuklab bo‘lmadi'});
 
+document.querySelectorAll('.langsel').forEach(s=>{s.value=LANG;s.onchange=()=>{try{localStorage.setItem('lang',s.value)}catch(e){}location.reload()}});
 /* reveal on scroll */
 function reveal(){const els=document.querySelectorAll('.nc,.nlist,.ev,.staff,.yc,.lb,.nextbox,.h');
  if(!('IntersectionObserver' in window)){return}
