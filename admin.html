@@ -297,7 +297,10 @@ function badge(){ const b=document.getElementById('murBadge'); const n=(ITEMS||[
 function dt(v){ const d=v&&v.toDate?v.toDate():null; return d?d.toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
 function render(){
   const top=document.getElementById('murTop'), body=document.getElementById('murBody'); if(!body) return;
-  if(!READY){ top.innerHTML=''; body.innerHTML=`<div class="help"><b>Murojaatlar tizimi hali ulanmagan.</b> GitHub'dagi <b>firebase-config.js</b> faylida "BU_YERGA_API_KEY" o‘rniga Firebase kalitini qo‘yish kerak.</div>`; return; }
+  if(!READY){ top.innerHTML=''; const U='https://console.firebase.google.com/project/sirdaryo-yoshlari/firestore/databases/-default-/data/~2Fmurojaatlar';
+    body.innerHTML=`<div class="empty"><h2>📨 Murojaatlar Firebase'da saqlanmoqda</h2><p>Saytdan yuborilgan murojaatlar xavfsiz bazaga tushadi. Ularni Google hisobingiz (misteraziko04@gmail.com) bilan quyidagi tugma orqali ko‘rasiz: har bir murojaatni bosganda F.I.Sh., telefon, mahalla, mavzu va matn ko‘rinadi.</p>
+    <a class="btn pr" href="${U}" target="_blank" rel="noopener">📂 Murojaatlarni ochish ↗</a>
+    <p class="mini" style="margin-top:16px">Murojaatlarni shu panelning o‘zida ro‘yxat ko‘rinishida ko‘rish uchun GitHub'dagi <b>firebase-config.js</b> fayliga Firebase apiKey qiymatini qo‘ying.</p></div>`; return; }
   if(!user){ top.innerHTML=''; body.innerHTML=`<div class="empty"><h2>Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlar shaxsiy ma’lumot bo‘lgani uchun ularni faqat ruxsat berilgan Google hisobi ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button></div>`;
     document.getElementById('gIn').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>alert('Kirib bo‘lmadi: '+e.message)); return; }
   top.innerHTML=`<span class="mini" style="align-self:center">${esc(user.email)}</span><button class="btn lt" id="mR">↻ Yangilash</button><button class="btn lt" id="mOut">Chiqish</button>`;

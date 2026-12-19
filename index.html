@@ -681,33 +681,36 @@ const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.
 const tt=$('totop');tt.onclick=()=>scrollTo({top:0});
 addEventListener('scroll',()=>{const y=scrollY+140;let k=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k));tt.classList.toggle('on',scrollY>600)},{passive:true});
 </script>
-<script src="firebase-config.js"></script>
 <script type="module">
-const C=window.FIREBASE_CONFIG||{}; const READY=!!(C.apiKey&&!String(C.apiKey).startsWith('BU_YERGA'));
-const V='10.12.2', B=`https://www.gstatic.com/firebasejs/${V}/`;
+/* Murojaatlar Firestore REST API orqali yuboriladi (kalit talab qilinmaydi; xavfsizlik qoidalari himoya qiladi) */
+const BASE='https://firestore.googleapis.com/v1/projects/sirdaryo-yoshlari/databases/(default)/documents';
 const MSG={
- uz:{wait:'⏳ Yuborilmoqda…',ok:n=>`✅ Murojaatingiz qabul qilindi! Raqami: №${n}. Tez orada siz bilan bog‘lanamiz.`,err:'❌ Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring yoki 1093 ga qo‘ng‘iroq qiling.',fill:'Iltimos, barcha maydonlarni to‘ldiring (matn kamida 10 belgi) va rozilik belgisini qo‘ying.',off:'Murojaat qabul qilish tizimi hozir sozlanmoqda. Iltimos, ishonch telefoni 1093 ga qo‘ng‘iroq qiling.'},
- ru:{wait:'⏳ Отправка…',ok:n=>`✅ Обращение принято! Номер: №${n}. Мы скоро свяжемся с вами.`,err:'❌ Не удалось отправить. Проверьте интернет и попробуйте снова или позвоните 1093.',fill:'Заполните все поля (текст не менее 10 символов) и отметьте согласие.',off:'Система приёма обращений настраивается. Пожалуйста, позвоните на телефон доверия 1093.'},
- en:{wait:'⏳ Sending…',ok:n=>`✅ Your appeal has been received! Reference: №${n}. We will contact you soon.`,err:'❌ Could not send. Check your connection and try again, or call 1093.',fill:'Please fill in all fields (text at least 10 characters) and tick the consent box.',off:'The appeal system is being set up. Please call the hotline 1093.'}};
+ uz:{wait:'⏳ Yuborilmoqda…',ok:n=>`✅ Murojaatingiz qabul qilindi! Raqami: №${n}. Tez orada siz bilan bog‘lanamiz.`,err:'❌ Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring yoki 1093 ga qo‘ng‘iroq qiling.',fill:'Iltimos, barcha maydonlarni to‘ldiring (matn kamida 10 belgi) va rozilik belgisini qo‘ying.'},
+ ru:{wait:'⏳ Отправка…',ok:n=>`✅ Обращение принято! Номер: №${n}. Мы скоро свяжемся с вами.`,err:'❌ Не удалось отправить. Проверьте интернет и попробуйте снова или позвоните 1093.',fill:'Заполните все поля (текст не менее 10 символов) и отметьте согласие.'},
+ en:{wait:'⏳ Sending…',ok:n=>`✅ Your appeal has been received! Reference: №${n}. We will contact you soon.`,err:'❌ Could not send. Check your connection and try again, or call 1093.',fill:'Please fill in all fields (text at least 10 characters) and tick the consent box.'}};
 const L=MSG[LANG==='uzc'?'uz':LANG]||MSG.uz; const tx=s=>LANG==='uzc'?lat2cyr(s):s;
-let db=null, F=null;
-async function fb(){ if(db) return; const app=(await import(B+'firebase-app.js')).initializeApp(C); F=await import(B+'firebase-firestore.js'); db=F.getFirestore(app); }
-if(READY){ fb().then(()=>F.getCountFromServer(F.collection(db,'hisob'))).then(s=>{document.getElementById('hsM').textContent=s.data().count}).catch(()=>{document.getElementById('hsM').textContent='0'}); }
-else document.getElementById('hsM').textContent='0';
+const rid=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let r='';const b=crypto.getRandomValues(new Uint8Array(20));b.forEach(x=>r+=a[x%a.length]);return r};
+/* counter */
+fetch(BASE+':runAggregationQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'hisob'}]},aggregations:[{alias:'n',count:{}}]}})})
+ .then(r=>r.json()).then(j=>{const v=j&&j[0]&&j[0].result&&j[0].result.aggregateFields&&j[0].result.aggregateFields.n; document.getElementById('hsM').textContent=v?(v.integerValue||0):0}).catch(()=>{document.getElementById('hsM').textContent='0'});
 const f=document.getElementById('mform'), msg=document.getElementById('mMsg'), btn=document.getElementById('mBtn');
 const show=(t,c)=>{msg.className='mmsg '+(c||'');msg.textContent=tx(t)};
+const S=v=>({stringValue:String(v)});
 f.addEventListener('submit',async e=>{
   e.preventDefault(); const d=Object.fromEntries(new FormData(f));
-  if(d.sayt) return; // bot
+  if(d.sayt) return;
   if(!d.fio||d.fio.trim().length<3||!d.telefon||d.telefon.trim().length<7||!d.matn||d.matn.trim().length<10||!d.rozilik){show(L.fill,'err');return}
-  if(!READY){show(L.off,'err');return}
   btn.disabled=true; show(L.wait);
+  const id=rid(), P='projects/sirdaryo-yoshlari/databases/(default)/documents';
+  const body={writes:[
+    {update:{name:`${P}/murojaatlar/${id}`,fields:{fio:S(d.fio.trim().slice(0,100)),telefon:S(d.telefon.trim().slice(0,30)),mahalla:S((d.mahalla||'').slice(0,80)),mavzu:S((d.mavzu||'').slice(0,80)),matn:S(d.matn.trim().slice(0,3000)),holat:S('yangi'),til:S(LANG)}},
+     updateTransforms:[{fieldPath:'vaqt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}},
+    {update:{name:`${P}/hisob/${id}`,fields:{}},updateTransforms:[{fieldPath:'vaqt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]};
   try{
-    await fb(); const ref=F.doc(F.collection(db,'murojaatlar')); const b=F.writeBatch(db);
-    b.set(ref,{fio:d.fio.trim(),telefon:d.telefon.trim(),mahalla:(d.mahalla||'').slice(0,80),mavzu:(d.mavzu||'').slice(0,80),matn:d.matn.trim(),holat:'yangi',vaqt:F.serverTimestamp(),til:LANG});
-    b.set(F.doc(db,'hisob',ref.id),{vaqt:F.serverTimestamp()});
-    await b.commit(); f.reset(); show(L.ok(ref.id.slice(0,6).toUpperCase()),'ok');
-    const h=document.getElementById('hsM'); const n=parseInt(h.textContent)||0; h.textContent=n+1;
+    const r=await fetch(BASE+':commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok) throw new Error(await r.text());
+    f.reset(); show(L.ok(id.slice(0,6).toUpperCase()),'ok');
+    const h=document.getElementById('hsM'); h.textContent=(parseInt(h.textContent)||0)+1;
   }catch(err){console.error(err); show(L.err,'err')}
   btn.disabled=false;
 });
