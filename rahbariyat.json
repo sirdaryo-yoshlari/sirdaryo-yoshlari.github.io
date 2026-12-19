@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "fio": "Dehqonov Rustam Odiljon oʻgʻli",
+      "qisqa": "Bo‘lim boshlig‘i",
+      "lavozim": "O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi boshlig‘i",
+      "rasm": "dehqonov.jpg",
+      "malumot": [
+        {
+          "nomi": "Ma’lumoti",
+          "qiymat": "Oliy — Guliston davlat universiteti (2020)"
+        },
+        {
+          "nomi": "Mutaxassisligi",
+          "qiymat": "Mehnat ta’limi"
+        },
+        {
+          "nomi": "Chet tillari",
+          "qiymat": "Rus tili, ingliz tili"
+        },
+        {
+          "nomi": "Lavozimda",
+          "qiymat": "2024-yildan"
+        }
+      ],
+      "mehnat": [
+        {
+          "yillar": "2016–2020",
+          "matn": "Guliston davlat universiteti talabasi"
+        },
+        {
+          "yillar": "2019–2020",
+          "matn": "Sirdaryo tumanidagi 15-umumiy o‘rta ta’lim maktabi yoshlar yetakchisi"
+        },
+        {
+          "yillar": "2020–2021",
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi bandlik va tadbirkorlik bo‘yicha bosh mutaxassisi"
+        },
+        {
+          "yillar": "2021–2022",
+          "matn": "Sirdaryo tumani 21-umumiy o‘rta ta’lim maktabi ma’naviy-ma’rifiy ishlar bo‘yicha direktor o‘rinbosari"
+        },
+        {
+          "yillar": "2022–2024",
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi mahallada yoshlar bilan ishlash, “Yoshlar daftari” va “Yoshlar balansi”ni muvofiqlashtirish sho‘basi mudiri"
+        },
+        {
+          "yillar": "2024 – h.v.",
+          "matn": "O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi boshlig‘i"
+        }
+      ]
+    },
+    {
+      "fio": "Azimboyev Azizbek Abdumurod oʻgʻli",
+      "qisqa": "Bosh mutaxassis",
+      "lavozim": "Sirdaryo tumani hokimligi mahallalardagi yoshlar yetakchilari bilan ishlash, yoshlarning bo‘sh vaqtini mazmunli tashkil etish, xotin-qizlar faolligini oshirish bo‘yicha bosh mutaxassis",
+      "rasm": "azimboyev.jpg",
+      "malumot": [
+        {
+          "nomi": "Ma’lumoti",
+          "qiymat": "Tugallanmagan oliy — Toshkent amaliy fanlar universiteti (sirtqi)"
+        },
+        {
+          "nomi": "Mutaxassisligi",
+          "qiymat": "Tarix"
+        },
+        {
+          "nomi": "Davlat mukofoti",
+          "qiymat": "“O‘zbekiston” ko‘krak nishoni"
+        },
+        {
+          "nomi": "Lavozimda",
+          "qiymat": "2026-yil 12-iyundan"
+        }
+      ],
+      "mehnat": [
+        {
+          "yillar": "2022 – h.v.",
+          "matn": "Toshkent amaliy fanlar universiteti tarix fakulteti talabasi (sirtqi)"
+        },
+        {
+          "yillar": "2022–2023",
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi ish yurituvchisi"
+        },
+        {
+          "yillar": "2023–2026",
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani «Islomobod» mahallasi yoshlar yetakchisi"
+        },
+        {
+          "yillar": "2026 – h.v.",
+          "matn": "Sirdaryo tumani hokimligi bosh mutaxassisi (mahallalardagi yoshlar yetakchilari bilan ishlash)"
+        }
+      ]
+    }
+  ]
+}

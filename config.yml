@@ -1,0 +1,106 @@
+backend:
+  name: github
+  repo: misteraziko04-eng/sirdaryo-yoshlar
+  branch: main
+  commit_messages:
+    update: "Yangilandi: {{collection}} / {{slug}}"
+
+media_folder: img/news
+public_folder: img/news
+
+site_url: https://misteraziko04-eng.github.io/sirdaryo-yoshlar/
+display_url: https://misteraziko04-eng.github.io/sirdaryo-yoshlar/
+logo_url: emblem.png
+
+collections:
+  - name: sahifalar
+    label: Sayt ma’lumotlari
+    editor: { preview: false }
+    files:
+      - name: qabul
+        label: Sayyor qabul grafigi
+        file: qabul.json
+        format: json
+        fields:
+          - label: Qabullar
+            name: items
+            widget: list
+            summary: "{{fields.sana}} — {{fields.joy}}"
+            add_to_top: true
+            fields:
+              - { label: Sana, name: sana, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { label: Vaqti, name: vaqt, widget: string, default: "10:00 – 13:00" }
+              - { label: "Mahalla / manzil", name: joy, widget: string, hint: "Masalan: «Kamolot» MFY binosi" }
+              - { label: Qabulni o‘tkazadi, name: kim, widget: string, default: "Dehqonov R.O. — bo‘lim boshlig‘i" }
+
+      - name: yangiliklar
+        label: Yangiliklar
+        file: yangiliklar.json
+        format: json
+        fields:
+          - label: Yangiliklar
+            name: items
+            widget: list
+            summary: "{{fields.sana}} — {{fields.sarlavha}}"
+            add_to_top: true
+            fields:
+              - { label: Sana, name: sana, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { label: Teg, name: teg, widget: string, default: "Yangilik" }
+              - { label: Sarlavha, name: sarlavha, widget: string }
+              - { label: Matn, name: matn, widget: text }
+              - { label: Rasm, name: rasm, widget: image, required: false, media_folder: /img/news, public_folder: img/news }
+
+      - name: rahbariyat
+        label: Rahbariyat
+        file: rahbariyat.json
+        format: json
+        fields:
+          - label: Rahbarlar
+            name: items
+            widget: list
+            summary: "{{fields.fio}} — {{fields.qisqa}}"
+            fields:
+              - { label: F.I.Sh., name: fio, widget: string }
+              - { label: Qisqa lavozim (rasm ostida), name: qisqa, widget: string }
+              - { label: To‘liq lavozimi, name: lavozim, widget: text }
+              - { label: Rasm, name: rasm, widget: image }
+              - label: Ma’lumotlar
+                name: malumot
+                widget: list
+                summary: "{{fields.nomi}}: {{fields.qiymat}}"
+                fields:
+                  - { label: Nomi, name: nomi, widget: string }
+                  - { label: Qiymati, name: qiymat, widget: string }
+              - label: Mehnat faoliyati
+                name: mehnat
+                widget: list
+                summary: "{{fields.yillar}} — {{fields.matn}}"
+                fields:
+                  - { label: Yillar, name: yillar, widget: string }
+                  - { label: Ish joyi va lavozimi, name: matn, widget: text }
+
+      - name: yetakchilar
+        label: Mahalla yoshlar yetakchilari
+        file: yetakchilar.json
+        format: json
+        fields:
+          - label: Yetakchilar
+            name: items
+            widget: list
+            summary: "«{{fields.mahalla}}» — {{fields.fio}}"
+            fields:
+              - { label: F.I.Sh., name: fio, widget: string }
+              - { label: Mahalla, name: mahalla, widget: string }
+              - { label: Telefon, name: telefon, widget: string }
+              - { label: Ma’lumoti va mutaxassisligi, name: malumot, widget: text }
+              - { label: Rasm, name: rasm, widget: image }
+
+      - name: aloqa
+        label: Aloqa ma’lumotlari
+        file: aloqa.json
+        format: json
+        fields:
+          - { label: Manzil, name: manzil, widget: string }
+          - { label: Qabulxona telefoni, name: telefon, widget: string }
+          - { label: E-mail, name: email, widget: string }
+          - { label: Ish vaqti, name: ishvaqti, widget: string }
