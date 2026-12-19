@@ -219,17 +219,20 @@ function render(){
   if(TAB==='stat'){
     const GC='https://sirdaryo-yoshlari.goatcounter.com';
     const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-    const t=new Date(), d7=new Date(t-6*864e5), d30=new Date(t-29*864e5);
-    const P=[['Bugun',`?start=${iso(t)}&end=${iso(t)}`],['Oxirgi 7 kun',`?start=${iso(d7)}&end=${iso(t)}`],['Oxirgi 30 kun',`?start=${iso(d30)}&end=${iso(t)}`],['Jami','']];
+    const t=new Date(), tm=new Date(+t+864e5), d7=new Date(t-6*864e5), d30=new Date(t-29*864e5);
+    const P=[['Bugun',`?start=${iso(t)}&end=${iso(tm)}`],['Oxirgi 7 kun',`?start=${iso(d7)}&end=${iso(tm)}`],['Oxirgi 30 kun',`?start=${iso(d30)}&end=${iso(tm)}`],['Jami','']];
     m.innerHTML=`<div class="bar"><h2>Sayt statistikasi</h2><div style="display:flex;gap:8px"><button class="btn lt" id="stR">↻ Yangilash</button><a class="btn pr" href="${GC}" target="_blank" rel="noopener">To‘liq statistika ↗</a></div></div>
     <div class="row" style="grid-template-columns:repeat(4,1fr)" id="stc">${P.map(([l])=>`<div class="card" style="text-align:center"><div class="mini" style="text-transform:uppercase;font-weight:700;margin-bottom:6px">${l}</div>
       <div style="font-size:34px;font-weight:800;color:var(--g);line-height:1.1" class="v1">…</div><div class="mini">ko‘rish</div>
       <div style="font-size:22px;font-weight:700;color:#1eb5a0;margin-top:8px" class="v2">…</div><div class="mini">foydalanuvchi</div></div>`).join('')}</div>
     <div class="help" id="sth"><b>Ko‘rish</b> — sahifa necha marta ochilgani. <b>Foydalanuvchi</b> — nechta alohida odam kirgani. To‘liq statistikada kunma-kun grafik, shahar, qurilma (telefon/kompyuter) va qayerdan kelgani (Telegram, Google, Instagram) ko‘rinadi. Raqamlar bir necha daqiqa kechikib yangilanadi.</div>`;
-    const load=()=>Promise.all(P.map(([,q])=>fetch(`${GC}/counter/TOTAL.json${q}${q?'&':'?'}nc=${Date.now()}`).then(r=>{if(!r.ok)throw 0;return r.json()})))
+    const load=()=>Promise.all(P.map(([,q])=>fetch(`${GC}/counter/%2F.json${q}${q?'&':'?'}nc=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})))
      .then(v=>[...document.querySelectorAll('#stc .card')].forEach((c,i)=>{c.querySelector('.v1').textContent=v[i].count;c.querySelector('.v2').textContent=v[i].count_unique??'—'}))
      .catch(()=>{document.querySelectorAll('#stc .v1,#stc .v2').forEach(e=>e.textContent='—');$('#sth').innerHTML='<b>Statistikani yuklab bo‘lmadi.</b> Internetni tekshirib, “Yangilash”ni bosing.'});
-    load(); $('#stR').onclick=load;
+    const btn=$('#stR');
+    const run=()=>{btn.disabled=true;btn.textContent='⏳ Yangilanmoqda…';document.querySelectorAll('#stc .v1,#stc .v2').forEach(e=>e.style.opacity=.35);
+      load().finally(()=>{document.querySelectorAll('#stc .v1,#stc .v2').forEach(e=>e.style.opacity=1);btn.disabled=false;btn.textContent='↻ Yangilash';toast('Yangilandi: '+new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'}))})};
+    run(); btn.onclick=run;
   }
   if(TAB==='aloqa'){
     const A=D.ALOQA;
