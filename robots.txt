@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://sirdaryo-yoshlari.github.io/sitemap.xml
