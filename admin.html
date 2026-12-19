@@ -1,14 +1,261 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Admin panel — Sirdaryo tumani yoshlar ishlari bo‘limi</title>
-  <link rel="icon" href="emblem.png">
-  <link href="config.yml" type="application/yaml" rel="cms-config-url">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin panel — Sirdaryo tumani yoshlar ishlari bo‘limi sayti</title>
+<style>
+:root{--g:#0c2a22;--g2:#123a2f;--g3:#1a5241;--gold:#c8a24b;--gold2:#e6c873;--bg:#f4f1ea;--line:#e2ddd0;--ink:#1d2622;--mut:#66716b;--red:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5}
+header{background:linear-gradient(180deg,var(--g2),var(--g));color:#fff;padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+header h1{font-family:Georgia,serif;font-size:21px}
+header small{display:block;color:var(--gold2);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+header .sp{flex:1}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:600;padding:10px 16px;border-radius:3px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405}
+.btn.ol{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn.pr{background:var(--g3);color:#fff}
+.btn.lt{background:#fff;border:1px solid var(--line);color:var(--g2)}
+.btn.del{background:#fff;border:1px solid #f1c7c2;color:var(--red);padding:7px 11px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:4px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:15px 16px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--g);border-bottom-color:var(--gold)}
+main{max-width:1180px;margin:0 auto;padding:28px}
+.empty{background:#fff;border:2px dashed var(--line);padding:60px 30px;text-align:center;border-radius:6px}
+.empty h2{font-family:Georgia,serif;color:var(--g);font-size:26px;margin-bottom:8px}
+.empty p{color:var(--mut);max-width:560px;margin:0 auto 22px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bar h2{font-family:Georgia,serif;color:var(--g);font-size:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:5px;padding:18px;margin-bottom:14px}
+.row{display:grid;gap:12px;align-items:end}
+label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,162,75,.18)}
+textarea{resize:vertical;min-height:70px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th{background:var(--g);color:#fff;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.past td{background:#faf8f3}
+.ph{width:92px;flex-shrink:0;text-align:center}
+.ph img{width:92px;height:115px;object-fit:cover;border:2px solid var(--gold);border-radius:2px;background:#eee;display:block;margin-bottom:6px}
+.ph .noimg{width:92px;height:115px;display:grid;place-items:center;background:#eeeae0;color:var(--mut);font-size:12px;border:2px dashed var(--line);margin-bottom:6px}
+.flex{display:flex;gap:16px}
+.grow{flex:1;min-width:0}
+.mini{font-size:12px;color:var(--mut)}
+.sub{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.sub h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.pair{display:grid;grid-template-columns:180px 1fr auto;gap:8px;margin-bottom:6px}
+.search{max-width:320px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--g);color:#fff;padding:12px 20px;border-radius:4px;border-left:4px solid var(--gold);opacity:0;transition:.3s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.dirty{background:#fff4d6;color:#7a5a12;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;display:none}
+.dirty.on{display:inline-block}
+.gen{display:flex;gap:8px;align-items:end;flex-wrap:wrap;background:#fbf8f0;border:1px solid var(--line);padding:12px;border-radius:5px;margin-bottom:14px}
+.gen>div{min-width:130px}
+.help{background:#fff;border-left:4px solid var(--gold);padding:14px 18px;margin-bottom:18px;font-size:13.5px;color:#3d4743}
+@media(max-width:760px){.row{grid-template-columns:1fr!important}.pair{grid-template-columns:1fr}.flex{flex-direction:column}main{padding:16px}}
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<header>
+  <div><small>Admin panel</small><h1>Sirdaryo tumani yoshlar ishlari bo‘limi</h1></div>
+  <span class="sp"></span>
+  <span class="dirty" id="dirty">● Saqlanmagan o‘zgarishlar bor</span>
+  <a class="btn ol" href="./" target="_blank">👁 Saytni ochish</a>
+  <button class="btn ol" id="bOut" style="display:none">Chiqish</button>
+  <button class="btn gold" id="bSave" disabled>💾 Saytga saqlash</button>
+</header>
+<nav class="tabs" id="tabs" style="display:none">
+  <button data-t="qabul" class="on">Sayyor qabul</button>
+  <button data-t="news">Yangiliklar</button>
+  <button data-t="rahbar">Rahbariyat</button>
+  <button data-t="yet">Mahalla yetakchilari</button>
+  <button data-t="aloqa">Aloqa</button>
+</nav>
+<main id="main">
+  <div class="empty" id="login">
+    <h2>Admin panelga kirish</h2>
+    <p>GitHub’da yaratgan <b>kirish kalitingizni</b> (token) kiriting. Kalit faqat shu brauzerda saqlanadi.</p>
+    <div style="max-width:460px;margin:0 auto;display:flex;gap:8px"><input type="password" id="tok" placeholder="github_pat_..." autocomplete="off"><button class="btn pr" id="bIn">Kirish</button></div>
+    <p class="mini" style="margin-top:14px">Kalit yo‘qmi? GitHub → Settings → Developer settings → Fine-grained tokens → shu repozitoriyga <b>Contents: Read and write</b> ruxsati bilan yarating.</p>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+let D={}, TAB='qabul', DIRTY=false, yq='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const dirty=(v=true)=>{DIRTY=v;$('#dirty').classList.toggle('on',v)};
+addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue=''}});
+const todayISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+
+/* ---------- GitHub ---------- */
+const REPO=(()=>{const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
+  if(h.endsWith('.github.io')){const o=h.split('.')[0];return (p.length>1||(p.length===1&&!p[0].includes('.')))?`${o}/${p[0]}`:`${o}/${h}`}return '__REPO__'})();
+const FILES={QABUL:'qabul.json',NEWS:'yangiliklar.json',RAHBAR:'rahbariyat.json',YETAKCHI:'yetakchilar.json',ALOQA:'aloqa.json'};
+let TOKEN=''; try{TOKEN=localStorage.getItem('gh_tok')||''}catch(e){}
+const SHA={}, ORIG={};
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  if(!r.ok){const t=await r.text();throw new Error(r.status===401?'Kalit noto‘g‘ri yoki muddati o‘tgan':r.status===403||r.status===404?'Kalitda bu repozitoriyga yozish ruxsati yo‘q':('Xato '+r.status+': '+t.slice(0,120)))}
+  return r.json();
+}
+async function load(){
+  $('#main').innerHTML='<div class="empty"><h2>Yuklanmoqda…</h2></div>';
+  for(const[k,f]of Object.entries(FILES)){const j=await gh(f+'?t='+Date.now());SHA[k]=j.sha;const o=JSON.parse(b64d(j.content));D[k]=k==='ALOQA'?o:(o.items||[]);ORIG[k]=JSON.stringify(k==='ALOQA'?D[k]:{items:D[k]},null,2)+'\n'}
+  $('#tabs').style.display='flex';$('#bSave').disabled=false;$('#bOut').style.display='';dirty(false);render();
+}
+async function login(){
+  try{await load();try{localStorage.setItem('gh_tok',TOKEN)}catch(e){}toast('Xush kelibsiz!')}
+  catch(err){TOKEN='';try{localStorage.removeItem('gh_tok')}catch(e){};location.reload.bind(location);alert(err.message);location.reload()}
+}
+document.addEventListener('click',e=>{if(e.target.id==='bIn'){TOKEN=$('#tok').value.trim();if(TOKEN)login()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='tok'&&e.key==='Enter'){TOKEN=e.target.value.trim();if(TOKEN)login()}});
+$('#bOut').onclick=()=>{if(DIRTY&&!confirm('Saqlanmagan o‘zgarishlar yo‘qoladi. Chiqasizmi?'))return;try{localStorage.removeItem('gh_tok')}catch(e){}DIRTY=false;location.reload()};
+if(TOKEN)login();
+
+const PENDING={}; // path -> base64 image
+$('#bSave').onclick=async()=>{
+  const btn=$('#bSave');btn.disabled=true;btn.textContent='⏳ Saqlanmoqda…';
+  try{
+    for(const[p,c]of Object.entries(PENDING)){await gh(p,{method:'PUT',body:JSON.stringify({message:'Rasm yuklandi: '+p,content:c})});delete PENDING[p]}
+    let n=0;
+    for(const[k,f]of Object.entries(FILES)){
+      const txt=JSON.stringify(k==='ALOQA'?D[k]:{items:D[k]},null,2)+'\n'; if(txt===ORIG[k])continue;
+      const j=await gh(f,{method:'PUT',body:JSON.stringify({message:'Yangilandi: '+f,content:b64e(txt),sha:SHA[k]})});
+      SHA[k]=j.content.sha;ORIG[k]=txt;n++;
+    }
+    dirty(false);toast(n?'Saqlandi! Saytda 1–2 daqiqada ko‘rinadi.':'O‘zgarish yo‘q');
+  }catch(err){alert('Saqlab bo‘lmadi: '+err.message)}
+  btn.disabled=false;btn.textContent='💾 Saytga saqlash';
+};
+const imgSrc=u=>!u?'':(u.startsWith('data:')?u:u.replace(/^\//,''));
+function stageImg(dataUrl,folder){const name=`${folder}/${Date.now()}.jpg`;PENDING[name]=dataUrl.split(',')[1];PREV[name]=dataUrl;return name}
+const PREV={};
+/* ---------- image upload → small jpeg ---------- */
+function pickImage(maxW,cb){
+  const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=()=>{const f=i.files[0];if(!f)return;const fr=new FileReader();
+    fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,maxW/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=fr.result};
+    fr.readAsDataURL(f)};
+  i.click();
+}
+
+/* ---------- generic binding ---------- */
+document.addEventListener('input',e=>{
+  const el=e.target, p=el.dataset.p; if(!p)return;
+  const path=p.split('.'); let o=D; for(let i=0;i<path.length-1;i++)o=o[path[i]];
+  o[path.at(-1)]=el.value; dirty();
+});
+const inp=(p,v,type='text',ph='')=>`<input type="${type}" data-p="${p}" value="${esc(v)}" placeholder="${esc(ph)}">`;
+const ta=(p,v,ph='')=>`<textarea data-p="${p}" placeholder="${esc(ph)}">${esc(v)}</textarea>`;
+const fld=(l,h)=>`<div><label>${l}</label>${h}</div>`;
+const imgBox=(src,act)=>`<div class="ph">${src?`<img src="${PREV[src]||imgSrc(src)}">`:`<div class="noimg">Rasm yo‘q</div>`}<button class="btn lt" style="padding:6px 8px;font-size:12px" data-a="${act}">📷 Rasm</button></div>`;
+
+/* ---------- tabs ---------- */
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()};
+
+function render(){
+  const m=$('#main');
+  if(TAB==='qabul'){
+    D.QABUL.sort((a,b)=>(a.sana||'9').localeCompare(b.sana||'9'));
+    const mah=D.YETAKCHI.map(y=>y.mahalla), t=todayISO();
+    m.innerHTML=`<div class="bar"><h2>Sayyor qabul grafigi</h2><button class="btn pr" data-a="qAdd">+ Qabul qo‘shish</button></div>
+    <div class="help">Sanani, vaqtni, joyni va qabulni kim o‘tkazishini kiriting. O‘tgan sanalar saytda avtomatik “O‘tkazildi” bo‘lib ko‘rinadi.</div>
+    <div class="gen"><div><label>Boshlanish sanasi</label><input type="date" id="gS"></div><div><label>Tugash sanasi</label><input type="date" id="gE"></div>
+      <div><label>Hafta kuni</label><select id="gW">${['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'].map((d,i)=>`<option value="${i}" ${i==4?'selected':''}>${d}</option>`).join('')}</select></div>
+      <div><label>Vaqti</label><input id="gT" value="10:00 – 13:00"></div><div style="min-width:220px"><label>Kim o‘tkazadi</label><input id="gK" value="${esc(D.QABUL[0]?.kim||'')}"></div>
+      <button class="btn lt" data-a="qGen">⚡ Haftalik grafik yaratish</button><button class="btn del" data-a="qClearPast">O‘tganlarini o‘chirish</button></div>
+    <datalist id="mahL">${mah.map(x=>`<option value="«${esc(x)}» MFY binosi">`).join('')}</datalist>
+    <table><thead><tr><th style="width:160px">Sana</th><th style="width:150px">Vaqti</th><th>Mahalla / manzil</th><th>Qabulni o‘tkazadi</th><th style="width:60px"></th></tr></thead><tbody>
+    ${D.QABUL.map((q,i)=>`<tr class="${q.sana&&q.sana<t?'past':''}"><td>${inp(`QABUL.${i}.sana`,q.sana,'date')}</td><td>${inp(`QABUL.${i}.vaqt`,q.vaqt)}</td>
+      <td><input list="mahL" data-p="QABUL.${i}.joy" value="${esc(q.joy)}" placeholder="Mahallani tanlang yoki yozing"></td><td>${inp(`QABUL.${i}.kim`,q.kim)}</td>
+      <td><button class="btn del" data-a="qDel" data-i="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--mut)">Hozircha qabul yo‘q</td></tr>'}
+    </tbody></table><p class="mini" style="margin-top:8px">Jami: ${D.QABUL.length} ta qabul</p>`;
+  }
+  if(TAB==='news'){
+    D.NEWS.sort((a,b)=>(b.sana||'').localeCompare(a.sana||''));
+    m.innerHTML=`<div class="bar"><h2>Yangiliklar</h2><button class="btn pr" data-a="nAdd">+ Yangilik qo‘shish</button></div>
+    <div class="help">Saytning bosh qismida eng yangi 3 ta yangilik ko‘rinadi (sana bo‘yicha). Rasm qo‘shish ixtiyoriy.</div>
+    ${D.NEWS.map((n,i)=>`<div class="card"><div class="flex">${imgBox(n.rasm,'nImg" data-i="'+i)}<div class="grow">
+      <div class="row" style="grid-template-columns:170px 180px 1fr">${fld('Sana',inp(`NEWS.${i}.sana`,n.sana,'date'))}${fld('Teg',inp(`NEWS.${i}.teg`,n.teg,'text','Masalan: Tadbir'))}${fld('Sarlavha',inp(`NEWS.${i}.sarlavha`,n.sarlavha))}</div>
+      <div style="margin-top:10px">${fld('Matn',ta(`NEWS.${i}.matn`,n.matn))}</div>
+      <div style="margin-top:10px;display:flex;gap:8px">${n.rasm?`<button class="btn lt" data-a="nImgDel" data-i="${i}">Rasmni olib tashlash</button>`:''}<button class="btn del" data-a="nDel" data-i="${i}">Yangilikni o‘chirish</button></div>
+    </div></div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--mut)">Yangilik yo‘q</div>'}`;
+  }
+  if(TAB==='rahbar'){
+    m.innerHTML=`<div class="bar"><h2>Rahbariyat</h2><button class="btn pr" data-a="rAdd">+ Rahbar qo‘shish</button></div>
+    ${D.RAHBAR.map((r,i)=>`<div class="card"><div class="flex">${imgBox(r.rasm,'rImg" data-i="'+i)}<div class="grow">
+      <div class="row" style="grid-template-columns:1fr 220px">${fld('F.I.Sh.',inp(`RAHBAR.${i}.fio`,r.fio))}${fld('Qisqa lavozim (rasm ostida)',inp(`RAHBAR.${i}.qisqa`,r.qisqa))}</div>
+      <div style="margin-top:10px">${fld('To‘liq lavozimi',ta(`RAHBAR.${i}.lavozim`,r.lavozim))}</div>
+      <div class="sub"><h4>Ma’lumotlar</h4>${r.malumot.map((x,j)=>`<div class="pair"><input data-p="RAHBAR.${i}.malumot.${j}.nomi" value="${esc(x.nomi)}" placeholder="Nomi"><input data-p="RAHBAR.${i}.malumot.${j}.qiymat" value="${esc(x.qiymat)}" placeholder="Qiymati"><button class="btn del" data-a="rMDel" data-i="${i}" data-j="${j}">✕</button></div>`).join('')}
+        <button class="btn lt" data-a="rMAdd" data-i="${i}">+ Qator</button></div>
+      <div class="sub"><h4>Mehnat faoliyati</h4>${r.mehnat.map((x,j)=>`<div class="pair"><input data-p="RAHBAR.${i}.mehnat.${j}.yillar" value="${esc(x.yillar)}" placeholder="Yillar"><input data-p="RAHBAR.${i}.mehnat.${j}.matn" value="${esc(x.matn)}" placeholder="Ish joyi va lavozimi"><button class="btn del" data-a="rHDel" data-i="${i}" data-j="${j}">✕</button></div>`).join('')}
+        <button class="btn lt" data-a="rHAdd" data-i="${i}">+ Qator</button></div>
+      <div style="margin-top:14px;display:flex;gap:8px">${i>0?`<button class="btn lt" data-a="rUp" data-i="${i}">↑ Yuqoriga</button>`:''}<button class="btn del" data-a="rDel" data-i="${i}">Rahbarni o‘chirish</button></div>
+    </div></div></div>`).join('')}`;
+  }
+  if(TAB==='yet'){
+    const q=yq.toLowerCase();
+    m.innerHTML=`<div class="bar"><h2>Mahalla yoshlar yetakchilari <span class="mini">(${D.YETAKCHI.length} ta)</span></h2>
+      <div style="display:flex;gap:8px"><input class="search" id="yS" placeholder="Qidirish…" value="${esc(yq)}"><button class="btn pr" data-a="yAdd">+ Yetakchi qo‘shish</button></div></div>
+    ${D.YETAKCHI.map((y,i)=>({y,i})).filter(({y})=>!q||(y.fio+' '+y.mahalla).toLowerCase().includes(q)).map(({y,i})=>`<div class="card"><div class="flex">${imgBox(y.rasm,'yImg" data-i="'+i)}<div class="grow">
+      <div class="row" style="grid-template-columns:60px 1fr 200px 190px"><div><label>№</label><input value="${i+1}" disabled></div>${fld('F.I.Sh.',inp(`YETAKCHI.${i}.fio`,y.fio))}${fld('Mahalla',inp(`YETAKCHI.${i}.mahalla`,y.mahalla))}${fld('Telefon',inp(`YETAKCHI.${i}.telefon`,y.telefon))}</div>
+      <div style="margin-top:10px">${fld('Ma’lumoti va mutaxassisligi',ta(`YETAKCHI.${i}.malumot`,y.malumot))}</div>
+      <div style="margin-top:10px"><button class="btn del" data-a="yDel" data-i="${i}">O‘chirish</button></div>
+    </div></div></div>`).join('')}`;
+    const s=$('#yS');s.oninput=()=>{yq=s.value;const pos=s.selectionStart;render();const n=$('#yS');n.focus();n.setSelectionRange(pos,pos)};
+  }
+  if(TAB==='aloqa'){
+    const A=D.ALOQA;
+    m.innerHTML=`<div class="bar"><h2>Aloqa ma’lumotlari</h2></div><div class="card"><div class="row" style="grid-template-columns:1fr 1fr">
+      ${fld('Manzil',inp('ALOQA.manzil',A.manzil))}${fld('Qabulxona telefoni',inp('ALOQA.telefon',A.telefon,'text','+998 ..'))}
+      ${fld('E-mail',inp('ALOQA.email',A.email))}${fld('Ish vaqti',inp('ALOQA.ishvaqti',A.ishvaqti))}</div></div>`;
+  }
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b)return;
+  const a=b.dataset.a, i=+b.dataset.i, j=+b.dataset.j;
+  const ok=m=>confirm(m);
+  const done=(msg)=>{dirty();render();if(msg)toast(msg)};
+  switch(a){
+    case 'qAdd': D.QABUL.push({sana:todayISO(),vaqt:'10:00 – 13:00',joy:'',kim:D.QABUL.at(-1)?.kim||''}); done('Yangi qator qo‘shildi'); break;
+    case 'qDel': if(ok('Bu qabulni o‘chirasizmi?')){D.QABUL.splice(i,1);done()} break;
+    case 'qClearPast': {const t=todayISO(),n=D.QABUL.filter(q=>q.sana<t).length; if(!n){toast('O‘tgan qabul yo‘q');break} if(ok(`${n} ta o‘tgan qabul o‘chirilsinmi?`)){D.QABUL=D.QABUL.filter(q=>q.sana>=t);done()}} break;
+    case 'qGen': {
+      const s=$('#gS').value,en=$('#gE').value,w=+$('#gW').value; if(!s||!en){toast('Boshlanish va tugash sanasini kiriting');break}
+      const mah=D.YETAKCHI.map(y=>y.mahalla); let d=new Date(s+'T00:00'),E=new Date(en+'T00:00'),k=0,add=[];
+      while(d.getDay()!==w)d.setDate(d.getDate()+1);
+      while(d<=E){add.push({sana:new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),vaqt:$('#gT').value,joy:mah.length?`«${mah[k%mah.length]}» MFY binosi`:'',kim:$('#gK').value});k++;d.setDate(d.getDate()+7)}
+      if(!add.length){toast('Bu oraliqda mos kun yo‘q');break}
+      if(D.QABUL.length&&ok(`${add.length} ta qabul yaratiladi.\n\nOK — eski jadvalni almashtirish\nBekor qilish — eskisiga qo‘shish`))D.QABUL=add; else D.QABUL.push(...add);
+      done(add.length+' ta qabul yaratildi. Joylarni tekshirib chiqing.'); } break;
+    case 'nAdd': D.NEWS.unshift({sana:todayISO(),teg:'Yangilik',sarlavha:'',matn:'',rasm:''}); done('Yangilik qo‘shildi — maydonlarni to‘ldiring'); break;
+    case 'nDel': if(ok('Yangilik o‘chirilsinmi?')){D.NEWS.splice(i,1);done()} break;
+    case 'nImg': pickImage(1000,u=>{D.NEWS[i].rasm=stageImg(u,'img/news');done('Rasm qo‘shildi')}); break;
+    case 'nImgDel': D.NEWS[i].rasm=''; done(); break;
+    case 'rAdd': D.RAHBAR.push({fio:'',qisqa:'',lavozim:'',rasm:'',malumot:[{nomi:'Ma’lumoti',qiymat:''}],mehnat:[{yillar:'',matn:''}]}); done('Rahbar qo‘shildi'); break;
+    case 'rDel': if(ok('Rahbar o‘chirilsinmi?')){D.RAHBAR.splice(i,1);done()} break;
+    case 'rUp': [D.RAHBAR[i-1],D.RAHBAR[i]]=[D.RAHBAR[i],D.RAHBAR[i-1]]; done(); break;
+    case 'rImg': pickImage(480,u=>{D.RAHBAR[i].rasm=stageImg(u,'img/rasm');done('Rasm yangilandi')}); break;
+    case 'rMAdd': D.RAHBAR[i].malumot.push({nomi:'',qiymat:''}); done(); break;
+    case 'rMDel': D.RAHBAR[i].malumot.splice(j,1); done(); break;
+    case 'rHAdd': D.RAHBAR[i].mehnat.push({yillar:'',matn:''}); done(); break;
+    case 'rHDel': D.RAHBAR[i].mehnat.splice(j,1); done(); break;
+    case 'yAdd': D.YETAKCHI.push({fio:'',mahalla:'',telefon:'+998 ',malumot:'',rasm:''}); yq=''; done('Yangi yetakchi ro‘yxat oxiriga qo‘shildi'); setTimeout(()=>scrollTo(0,document.body.scrollHeight),50); break;
+    case 'yDel': if(ok(`${D.YETAKCHI[i].fio||'Bu yetakchi'} o‘chirilsinmi?`)){D.YETAKCHI.splice(i,1);done()} break;
+    case 'yImg': pickImage(300,u=>{D.YETAKCHI[i].rasm=stageImg(u,'img/rasm');done('Rasm yangilandi')}); break;
+  }
+});
+</script>
 </body>
 </html>
