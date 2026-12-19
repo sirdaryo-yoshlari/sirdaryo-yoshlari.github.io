@@ -73,6 +73,7 @@ tr.past td{background:#faf8f3}
   <button data-t="rahbar">Rahbariyat</button>
   <button data-t="yet">Mahalla yetakchilari</button>
   <button data-t="aloqa">Aloqa</button>
+  <button data-t="stat">📊 Statistika</button>
 </nav>
 <main id="main">
   <div class="empty" id="login">
@@ -212,6 +213,20 @@ function render(){
       <div style="margin-top:10px"><button class="btn del" data-a="yDel" data-i="${i}">O‘chirish</button></div>
     </div></div></div>`).join('')}`;
     const s=$('#yS');s.oninput=()=>{yq=s.value;const pos=s.selectionStart;render();const n=$('#yS');n.focus();n.setSelectionRange(pos,pos)};
+  }
+
+  if(TAB==='stat'){
+    const GC='https://sirdaryo-yoshlari.goatcounter.com';
+    const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const t=new Date(), d7=new Date(t-6*864e5), d30=new Date(t-29*864e5);
+    m.innerHTML=`<div class="bar"><h2>Sayt statistikasi</h2><a class="btn pr" href="${GC}" target="_blank" rel="noopener">To‘liq statistika ↗</a></div>
+    <div class="row" style="grid-template-columns:repeat(4,1fr)" id="stc">${['Bugun','Oxirgi 7 kun','Oxirgi 30 kun','Jami'].map(l=>`<div class="card" style="text-align:center"><div class="mini" style="text-transform:uppercase;font-weight:700">${l}</div><div style="font-size:34px;font-weight:800;color:var(--g)">…</div><div class="mini">tashrif</div></div>`).join('')}</div>
+    <div class="help" id="sth">To‘liq statistikada qaysi kuni nechta odam kirgani, qaysi shahar va qurilmadan (telefon/kompyuter) kirgani, qayerdan (Telegram, Google, Instagram) kelgani ko‘rinadi.</div>`;
+    const get=q=>fetch(`${GC}/counter/TOTAL.json${q}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.count);
+    Promise.all([get(`?start=${iso(t)}&end=${iso(t)}`),get(`?start=${iso(d7)}&end=${iso(t)}`),get(`?start=${iso(d30)}&end=${iso(t)}`),get('')])
+     .then(v=>[...document.querySelectorAll('#stc .card')].forEach((c,i)=>c.children[1].textContent=v[i]))
+     .catch(()=>{[...document.querySelectorAll('#stc .card')].forEach(c=>c.children[1].textContent='—');
+       $('#sth').innerHTML=`<b>Statistika hali ulanmagan.</b> Bir marta sozlash kerak:<br>1) <a href="https://www.goatcounter.com/signup" target="_blank" style="color:var(--g);font-weight:700">goatcounter.com/signup</a> sahifasida ro‘yxatdan o‘ting, <b>Code</b> maydoniga <b>sirdaryo-yoshlari</b> deb yozing (bepul).<br>2) Kirgach <b>Settings → Site settings</b> da <b>“Allow adding visitor counts on your website”</b> belgisini yoqib, saqlang.<br>Shundan so‘ng bu yerda raqamlar chiqadi.`});
   }
   if(TAB==='aloqa'){
     const A=D.ALOQA;
