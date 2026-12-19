@@ -57,6 +57,13 @@ tr.past td{background:#faf8f3}
 .gen>div{min-width:130px}
 .help{background:#fff;border-left:4px solid var(--gold);padding:14px 18px;margin-bottom:18px;font-size:13.5px;color:#3d4743}
 @media(max-width:760px){.row{grid-template-columns:1fr!important}.pair{grid-template-columns:1fr}.flex{flex-direction:column}main{padding:16px}}
+.mtab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);min-width:980px}
+.mtab th{background:var(--g);color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:10px}
+.mtab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.mtab tr.new td{background:#fff7f7}.mtab tr:hover td{background:#f5f8fe}
+.mtopic{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--g);margin-bottom:3px}
+.mtxt{white-space:pre-line;line-height:1.45}
+.mtab select{padding:6px 8px;border-radius:8px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -283,44 +290,61 @@ document.addEventListener('click',e=>{
   }
 });
 </script>
-<script src="firebase-config.js"></script>
-<script type="module">
-const C=window.FIREBASE_CONFIG||{}; const READY=!!(C.apiKey&&!String(C.apiKey).startsWith('BU_YERGA'));
-const B='https://www.gstatic.com/firebasejs/10.12.2/';
-let A,F,db,auth,user=null,ITEMS=[],FILTER='yangi';
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+/* Murojaatlar: Google hisobi bilan kirish (OAuth) + Firestore REST */
+(function(){
+const CID='573562290339-fa7cdpk0cf5dc1el3q7v5s2ed98ojoqm.apps.googleusercontent.com';
+const BASE='https://firestore.googleapis.com/v1/projects/sirdaryo-yoshlari/databases/(default)/documents';
 const HOL={yangi:['Yangi','#e11d48'],korildi:['Ko‘rib chiqilmoqda','#d97706'],javob:['Javob berildi','#15803d']};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function init(){ if(db) return; const app=(await import(B+'firebase-app.js')).initializeApp(C); A=await import(B+'firebase-auth.js'); F=await import(B+'firebase-firestore.js'); auth=A.getAuth(app); db=F.getFirestore(app);
-  A.onAuthStateChanged(auth,u=>{user=u; if(u) load(); else {ITEMS=[];badge();} if(document.getElementById('murBody')) render();}); }
-async function load(){ try{ const q=F.query(F.collection(db,'murojaatlar'),F.orderBy('vaqt','desc'),F.limit(500)); const s=await F.getDocs(q); ITEMS=s.docs.map(d=>({id:d.id,...d.data()})); }catch(e){console.error(e); ITEMS=null;} badge(); if(document.getElementById('murBody')) render(); }
-function badge(){ const b=document.getElementById('murBadge'); const n=(ITEMS||[]).filter(x=>x.holat==='yangi').length; b.textContent=n; b.style.display=n?'inline-block':'none'; }
-function dt(v){ const d=v&&v.toDate?v.toDate():null; return d?d.toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
+let TOK=null,EXP=0,ITEMS=null,FILTER='all',Q='',tc=null,ERR='';
+try{const t=JSON.parse(sessionStorage.getItem('gtok')||'null'); if(t&&t.e>Date.now()+60000){TOK=t.t;EXP=t.e}}catch(e){}
+const val=f=>f?(f.stringValue??f.timestampValue??f.integerValue??''):'';
+async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK,...(opt.headers||{})}});
+  if(r.status===401){TOK=null;sessionStorage.removeItem('gtok');throw new Error('Kirish muddati tugadi. Qayta kiring.')}
+  if(r.status===403) throw new Error('Bu Google hisobida murojaatlarni ko‘rish huquqi yo‘q.');
+  if(!r.ok) throw new Error('Xato '+r.status+': '+(await r.text()).slice(0,150)); return r.status===204?null:r.json();}
+async function load(){ ERR=''; try{
+  const j=await api(BASE+':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'murojaatlar'}],orderBy:[{field:{fieldPath:'vaqt'},direction:'ASCENDING'}],limit:2000}})});
+  ITEMS=(j||[]).filter(x=>x.document).map((x,k)=>{const f=x.document.fields||{};return{no:k+1,id:x.document.name.split('/').pop(),fio:val(f.fio),telefon:val(f.telefon),mahalla:val(f.mahalla),mavzu:val(f.mavzu),matn:val(f.matn),holat:val(f.holat)||'yangi',vaqt:val(f.vaqt)}}).reverse();
+ }catch(e){ERR=e.message;ITEMS=null} badge(); render(); }
+function badge(){const b=document.getElementById('murBadge');if(!b)return;const n=(ITEMS||[]).filter(x=>x.holat==='yangi').length;b.textContent=n;b.style.display=n?'inline-block':'none';}
+function login(){ if(!window.google||!google.accounts){alert('Google kirish moduli yuklanmadi, sahifani yangilang.');return}
+  tc=tc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/datastore',callback:r=>{ if(r.error){alert('Kirib bo‘lmadi: '+r.error);return}
+    TOK=r.access_token;EXP=Date.now()+(r.expires_in||3600)*1000;try{sessionStorage.setItem('gtok',JSON.stringify({t:TOK,e:EXP}))}catch(e){} body('<div class="card">Yuklanmoqda…</div>');load();}});
+  tc.requestAccessToken({prompt:''}); }
+const body=h=>{const b=document.getElementById('murBody');if(b)b.innerHTML=h};
+function dt(v){if(!v)return'—';const d=new Date(v);return d.toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}
 function render(){
-  const top=document.getElementById('murTop'), body=document.getElementById('murBody'); if(!body) return;
-  if(!READY){ top.innerHTML=''; const U='https://console.firebase.google.com/project/sirdaryo-yoshlari/firestore/databases/-default-/data/~2Fmurojaatlar';
-    body.innerHTML=`<div class="empty"><h2>📨 Murojaatlar Firebase'da saqlanmoqda</h2><p>Saytdan yuborilgan murojaatlar xavfsiz bazaga tushadi. Ularni Google hisobingiz (misteraziko04@gmail.com) bilan quyidagi tugma orqali ko‘rasiz: har bir murojaatni bosganda F.I.Sh., telefon, mahalla, mavzu va matn ko‘rinadi.</p>
-    <a class="btn pr" href="${U}" target="_blank" rel="noopener">📂 Murojaatlarni ochish ↗</a>
-    <p class="mini" style="margin-top:16px">Murojaatlarni shu panelning o‘zida ro‘yxat ko‘rinishida ko‘rish uchun GitHub'dagi <b>firebase-config.js</b> fayliga Firebase apiKey qiymatini qo‘ying.</p></div>`; return; }
-  if(!user){ top.innerHTML=''; body.innerHTML=`<div class="empty"><h2>Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlar shaxsiy ma’lumot bo‘lgani uchun ularni faqat ruxsat berilgan Google hisobi ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button></div>`;
-    document.getElementById('gIn').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>alert('Kirib bo‘lmadi: '+e.message)); return; }
-  top.innerHTML=`<span class="mini" style="align-self:center">${esc(user.email)}</span><button class="btn lt" id="mR">↻ Yangilash</button><button class="btn lt" id="mOut">Chiqish</button>`;
-  document.getElementById('mR').onclick=()=>{body.innerHTML='<div class="card">Yuklanmoqda…</div>';load()}; document.getElementById('mOut').onclick=()=>A.signOut(auth);
-  if(ITEMS===null){ body.innerHTML=`<div class="help"><b>Ruxsat yo‘q.</b> ${esc(user.email)} hisobi murojaatlarni ko‘ra olmaydi. Ruxsat berilgan hisob bilan kiring.</div>`; return; }
-  const cnt=k=>ITEMS.filter(x=>k==='all'||x.holat===k).length;
-  const L=ITEMS.filter(x=>FILTER==='all'||x.holat===FILTER);
-  body.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${[['yangi','Yangi'],['korildi','Ko‘rib chiqilmoqda'],['javob','Javob berildi'],['all','Barchasi']].map(([k,l])=>`<button class="btn ${FILTER===k?'pr':'lt'}" data-mf="${k}">${l} (${cnt(k)})</button>`).join('')}</div>`+
-   (L.map(x=>`<div class="card" style="border-left:4px solid ${(HOL[x.holat]||HOL.yangi)[1]}">
-     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:16px">${esc(x.fio)}</b> <span class="mini">№${x.id.slice(0,6).toUpperCase()} · ${dt(x.vaqt)}</span></div>
-     <span style="background:${(HOL[x.holat]||HOL.yangi)[1]};color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700">${(HOL[x.holat]||HOL.yangi)[0]}</span></div>
-     <div class="mini" style="margin:6px 0 10px">📞 <a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--g);font-weight:700">${esc(x.telefon)}</a> · 🏠 ${esc(x.mahalla||'—')} · 🏷 ${esc(x.mavzu||'—')}</div>
-     <div style="white-space:pre-line;background:#f6f8fc;border-radius:8px;padding:10px 12px">${esc(x.matn)}</div>
-     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${x.holat!=='korildi'?`<button class="btn lt" data-ms="korildi" data-id="${x.id}">👁 Ko‘rib chiqilmoqda</button>`:''}${x.holat!=='javob'?`<button class="btn lt" data-ms="javob" data-id="${x.id}">✅ Javob berildi</button>`:''}<button class="btn del" data-md="${x.id}">O‘chirish</button></div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--mut)">Bu bo‘limda murojaat yo‘q</div>');
-  body.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.mf;render()});
-  body.querySelectorAll('[data-ms]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await F.updateDoc(F.doc(db,'murojaatlar',b.dataset.id),{holat:b.dataset.ms});ITEMS.find(x=>x.id===b.dataset.id).holat=b.dataset.ms;badge();render()}catch(e){alert('Saqlab bo‘lmadi: '+e.message);b.disabled=false}});
-  body.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{if(!confirm('Murojaat butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.'))return;try{await F.deleteDoc(F.doc(db,'murojaatlar',b.dataset.md));ITEMS=ITEMS.filter(x=>x.id!==b.dataset.md);badge();render()}catch(e){alert('O‘chirib bo‘lmadi: '+e.message)}});
+  const top=document.getElementById('murTop'); if(!document.getElementById('murBody')) return;
+  if(!TOK){ top.innerHTML=''; body(`<div class="empty"><h2>📨 Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlarda shaxsiy ma’lumotlar bor, shuning uchun ularni faqat bo‘lim Google hisobi (misteraziko04@gmail.com) ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button><p class="mini" style="margin-top:14px">Birinchi marta kirganda Google “ilova tasdiqlanmagan” deb ogohlantirishi mumkin — <b>Advanced → Go to …</b> ni bosib davom eting (bu sizning o‘z loyihangiz).</p></div>`);
+    document.getElementById('gIn').onclick=login; return; }
+  top.innerHTML=`<input class="search" id="mQ" placeholder="Ism, mahalla yoki matn bo‘yicha qidirish…" value="${esc(Q)}" style="min-width:260px"><button class="btn lt" id="mR">↻ Yangilash</button><button class="btn lt" id="mOut">Chiqish</button>`;
+  document.getElementById('mR').onclick=()=>{body('<div class="card">Yuklanmoqda…</div>');load()};
+  document.getElementById('mOut').onclick=()=>{try{google.accounts.oauth2.revoke(TOK,()=>{})}catch(e){} TOK=null;ITEMS=null;sessionStorage.removeItem('gtok');badge();render()};
+  const qi=document.getElementById('mQ'); qi.oninput=()=>{Q=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('mQ');n.focus();n.setSelectionRange(p,p)};
+  if(ERR){ body(`<div class="help"><b>${esc(ERR)}</b></div>`); return; }
+  if(ITEMS===null){ body('<div class="card">Yuklanmoqda…</div>'); load(); return; }
+  const cnt=k=>ITEMS.filter(x=>k==='all'||x.holat===k).length, ql=Q.toLowerCase();
+  const L=ITEMS.filter(x=>(FILTER==='all'||x.holat===FILTER)&&(!ql||(x.fio+' '+x.mahalla+' '+x.matn+' '+x.telefon).toLowerCase().includes(ql)));
+  body(`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${[['all','Barchasi'],['yangi','Yangi'],['korildi','Ko‘rib chiqilmoqda'],['javob','Javob berildi']].map(([k,l])=>`<button class="btn ${FILTER===k?'pr':'lt'}" data-mf="${k}">${l} (${cnt(k)})</button>`).join('')}</div>
+  <div style="overflow-x:auto"><table class="mtab"><thead><tr><th style="width:56px">№</th><th style="width:200px">F.I.Sh.</th><th style="width:150px">Mahalla</th><th>Murojaat mazmuni</th><th style="width:150px">Telefon</th><th style="width:130px">Sana</th><th style="width:150px">Holat</th><th style="width:60px"></th></tr></thead><tbody>
+  ${L.map(x=>{const h=HOL[x.holat]||HOL.yangi;return `<tr class="${x.holat==='yangi'?'new':''}"><td><b>${x.no}</b></td><td><b>${esc(x.fio)}</b></td><td>${esc(x.mahalla||'—')}</td>
+   <td><div class="mtopic">${esc(x.mavzu||'')}</div><div class="mtxt">${esc(x.matn)}</div></td>
+   <td><a href="tel:${esc(x.telefon.replace(/[^\d+]/g,''))}" style="color:var(--g);font-weight:700">${esc(x.telefon)}</a></td><td class="mini">${dt(x.vaqt)}</td>
+   <td><select data-ms="${x.id}" style="border-color:${h[1]};color:${h[1]};font-weight:700">${Object.entries(HOL).map(([k,v])=>`<option value="${k}" ${k===x.holat?'selected':''}>${v[0]}</option>`).join('')}</select></td>
+   <td><button class="btn del" data-md="${x.id}" title="O‘chirish">✕</button></td></tr>`}).join('')||'<tr><td colspan="8" style="text-align:center;padding:26px;color:var(--mut)">Murojaat yo‘q</td></tr>'}
+  </tbody></table></div><p class="mini" style="margin-top:8px">Jami: ${ITEMS.length} ta murojaat · № — kelib tushish tartibi</p>`);
+  const B=document.getElementById('murBody');
+  B.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.mf;render()});
+  B.querySelectorAll('[data-ms]').forEach(s=>s.onchange=async()=>{const id=s.dataset.ms,v=s.value;s.disabled=true;try{await api(`${BASE}/murojaatlar/${id}?updateMask.fieldPaths=holat`,{method:'PATCH',body:JSON.stringify({fields:{holat:{stringValue:v}}})});ITEMS.find(x=>x.id===id).holat=v;badge();render();toast('Holat saqlandi')}catch(e){alert(e.message);s.disabled=false}});
+  B.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{const x=ITEMS.find(i=>i.id===b.dataset.md);if(!confirm(`№${x.no} — ${x.fio} murojaati butunlay o‘chirilsinmi? Qaytarib bo‘lmaydi.`))return;try{await api(`${BASE}/murojaatlar/${x.id}`,{method:'DELETE'});ITEMS=ITEMS.filter(i=>i.id!==x.id);badge();render();toast('O‘chirildi')}catch(e){alert(e.message)}});
 }
-window.MUR_RENDER=()=>{ if(!READY){render();return} init().then(render).catch(e=>{const b=document.getElementById('murBody'); if(b) b.innerHTML='<div class="help">Firebase yuklanmadi: '+esc(e.message)+'</div>'}); };
-if(READY) init().catch(()=>{});
+window.MUR_RENDER=render;
+if(TOK) load();
+})();
 </script>
+
 </body>
 </html>
