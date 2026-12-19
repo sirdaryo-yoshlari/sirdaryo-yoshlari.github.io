@@ -5,266 +5,342 @@
       "mahalla": "Kamolot",
       "telefon": "+998 91 020-77-01",
       "malumot": "Oliy, 2019 y. Toshkent kimyo texnalogiyalar universiteti (sirtqi), Xalqaro iqtisodiy munosabatlar",
-      "rasm": "l1.jpg"
+      "rasm": "l1.jpg",
+      "malumot_ru": "Высшее, 2019 г. Ташкентский химико-технологический университет (заочно), международные экономические отношения",
+      "malumot_en": "Higher, 2019, Tashkent University of Chemical Technology (part-time), International Economic Relations"
     },
     {
       "fio": "Nazarov Shoxrux Shokir oʻgʻli",
       "mahalla": "Adolat",
       "telefon": "+998 99 070-94-24",
       "malumot": "Tugallanmagan oliy, 2021 y. Toshkent davlat transport universiteti 4-bosqich talabasi (sirtqi)",
-      "rasm": "l2.jpg"
+      "rasm": "l2.jpg",
+      "malumot_ru": "Незаконченное высшее, 2021 г. Ташкентский государственный транспортный университет, студент 4 курса (заочно)",
+      "malumot_en": "Incomplete higher, 2021, Tashkent State Transport University, 4th-year student (part-time)"
     },
     {
       "fio": "Usmonov Ulugʻbek Baxrom oʻgʻli",
       "mahalla": "Ulugʻbek",
       "telefon": "+998 95 074-71-13",
       "malumot": "Oliy, 2025 y. Toshkent Xalqaro Kimyo universiteti (sirtqi), bank ishi",
-      "rasm": "l3.jpg"
+      "rasm": "l3.jpg",
+      "malumot_ru": "Высшее, 2025 г. Ташкентский международный университет химии (заочно), банковское дело",
+      "malumot_en": "Higher, 2025, Tashkent International University of Chemistry (part-time), Banking"
     },
     {
       "fio": "Asatov Azizbek Rustamovich",
       "mahalla": "Baxmal",
       "telefon": "+998 93 918-35-35",
       "malumot": "Oliy, 2020 y. Guliston davlat universiteti (kunduzgi), Agranomiya",
-      "rasm": "l4.jpg"
+      "rasm": "l4.jpg",
+      "malumot_ru": "Высшее, 2020 г. Гулистанский государственный университет (очно), агрономия",
+      "malumot_en": "Higher, 2020, Gulistan State University (full-time), Agronomy"
     },
     {
       "fio": "Musayev Asilbek Xusan oʻgʻli",
       "mahalla": "Doʻstlik",
       "telefon": "+998 88 043-92-20",
       "malumot": "Tugalanmagan oliy, 2023 y. Asman unversiteti 4 kurs talabasi talim yo’nalishi pisxalogiya",
-      "rasm": "l5.jpg"
+      "rasm": "l5.jpg",
+      "malumot_ru": "Незаконченное высшее, 2023 г. Университет «Асман», студент 4 курса, направление — психология",
+      "malumot_en": "Incomplete higher, 2023, Asman University, 4th-year student, Psychology"
     },
     {
       "fio": "Sadiqov Maxmud Davronbek oʻgʻli",
       "mahalla": "Hikmatli",
       "telefon": "+998 99 890-45-02",
       "malumot": "Oliy, 2020 y. Toshkent davlat agrar universiteti (kunduzgi), zootexniya turlari boʻyicha",
-      "rasm": "l6.jpg"
+      "rasm": "l6.jpg",
+      "malumot_ru": "Высшее, 2020 г. Ташкентский государственный аграрный университет (очно), зоотехния",
+      "malumot_en": "Higher, 2020, Tashkent State Agrarian University (full-time), Animal Science"
     },
     {
       "fio": "Miraxmedov Faxriddin Abduhalilovich",
       "mahalla": "Bunyodkor",
       "telefon": "+998 91 623-40-01",
       "malumot": "Oliy, 2019 y. Oʻzbekiston Milliy universiteti (kunduzgi), arxivshunoslik",
-      "rasm": "l7.jpg"
+      "rasm": "l7.jpg",
+      "malumot_ru": "Высшее, 2019 г. Национальный университет Узбекистана (очно), архивоведение",
+      "malumot_en": "Higher, 2019, National University of Uzbekistan (full-time), Archival Studies"
     },
     {
       "fio": "Akramov Elyor Akmal oʻgʻli",
       "mahalla": "Taraqqiyot",
       "telefon": "+998 97 245-78-70",
       "malumot": "Oliy, 2021 y. Jizzax politexnika instituti talabasi (kunduzgi), yengil sanoat buyumlari konstruksiyasi va ishlash texnologiyasi",
-      "rasm": "l8.jpg"
+      "rasm": "l8.jpg",
+      "malumot_ru": "Высшее, 2021 г. Джизакский политехнический институт (очно), конструирование и технология изделий лёгкой промышленности",
+      "malumot_en": "Higher, 2021, Jizzakh Polytechnic Institute (full-time), Design and Technology of Light Industry Products"
     },
     {
       "fio": "Qaxramonov Shamshod Toʻymurod oʻgʻli",
       "mahalla": "Dexqonobod",
       "telefon": "+998 94 166-85-60",
       "malumot": "Tugallanmagan oliy, 2022 y. Renessans talim universiteti 5-bosqich talabasi (sirtqi), iqtisod",
-      "rasm": "l9.jpg"
+      "rasm": "l9.jpg",
+      "malumot_ru": "Незаконченное высшее, 2022 г. Университет «Ренессанс таълим», студент 5 курса (заочно), экономика",
+      "malumot_en": "Incomplete higher, 2022, Renaissance Education University, 5th-year student (part-time), Economics"
     },
     {
       "fio": "Ismoilov Bobur Baxrom oʻgʻli",
       "mahalla": "Navoiy",
       "telefon": "+998 93 918-35-35",
       "malumot": "Tugallanmagan oliy, 2018 y. Guliston davlat universiteti 4-bosqich talabasi (sirtqi), informatika",
-      "rasm": "l10.jpg"
+      "rasm": "l10.jpg",
+      "malumot_ru": "Незаконченное высшее, 2018 г. Гулистанский государственный университет, студент 4 курса (заочно), информатика",
+      "malumot_en": "Incomplete higher, 2018, Gulistan State University, 4th-year student (part-time), Computer Science"
     },
     {
       "fio": "Qironov Laziz Ixtiyor oʻgʻli",
       "mahalla": "Istiqbol",
       "telefon": "+998 88 090-93-03",
       "malumot": "2020 y. Toshkent davlat transport unversiteti (kunduzgi) Ko‘priklar va tonnellar",
-      "rasm": "l11.jpg"
+      "rasm": "l11.jpg",
+      "malumot_ru": "2020 г. Ташкентский государственный транспортный университет (очно), мосты и тоннели",
+      "malumot_en": "2020, Tashkent State Transport University (full-time), Bridges and Tunnels"
     },
     {
       "fio": "Qodirov Tursunboy Qobil oʻgʻli",
       "mahalla": "Yangiobod",
       "telefon": "+998 94 910-60-36",
       "malumot": "Oliy 2019, Guliston Davlat Universiteti (Kunduzgi) Jismoniy madaniyat",
-      "rasm": "l12.jpg"
+      "rasm": "l12.jpg",
+      "malumot_ru": "Высшее, 2019 г. Гулистанский государственный университет (очно), физическая культура",
+      "malumot_en": "Higher, 2019, Gulistan State University (full-time), Physical Education"
     },
     {
       "fio": "Nematullayev Jamshid Jumaboy oʻgʻli",
       "mahalla": "Xazina",
       "telefon": "+998 94 910-00-03",
       "malumot": "2026-y.Toshkent Irrigatsiya va Qishloq Xoʻjaligini Mexanizatsiyalash Muxandislari Instituti Milliy Tadqiqot Universiteti",
-      "rasm": "l13.jpg"
+      "rasm": "l13.jpg",
+      "malumot_ru": "2026 г. Национальный исследовательский университет «Ташкентский институт инженеров ирригации и механизации сельского хозяйства»",
+      "malumot_en": "2026, National Research University “Tashkent Institute of Irrigation and Agricultural Mechanization Engineers”"
     },
     {
       "fio": "Jumabekov Diyor Karimjon oʻgʻli",
       "mahalla": "Intlish",
       "telefon": "+998 90 686-01-41",
       "malumot": "Tugallanmagan oliy, 2021 y. Toshkent ISFT xususiy insituti. 2 bosqich (sirtqi) Moliya va Iqtisodiyot",
-      "rasm": "l14.jpg"
+      "rasm": "l14.jpg",
+      "malumot_ru": "Незаконченное высшее, 2021 г. Частный институт ISFT (Ташкент), 2 курс (заочно), финансы и экономика",
+      "malumot_en": "Incomplete higher, 2021, ISFT private institute (Tashkent), 2nd year (part-time), Finance and Economics"
     },
     {
       "fio": "Narziqulov Abdugʻani Shuxrat oʻgʻli",
       "mahalla": "Orzu",
       "telefon": "+998 99 798-76-98",
       "malumot": "oliy, 2025 y. Guliston Davlat Universiteti. 5 bosqich (sirtqi), Iqtisodiyot (tarmoqlar va soxalar boʻyicha)",
-      "rasm": "l15.jpg"
+      "rasm": "l15.jpg",
+      "malumot_ru": "Высшее, 2025 г. Гулистанский государственный университет, 5 курс (заочно), экономика (по отраслям и сферам)",
+      "malumot_en": "Higher, 2025, Gulistan State University, 5th year (part-time), Economics (by sectors)"
     },
     {
       "fio": "Sayfullayev Ibrohim Erkinboy oʻgʻli",
       "mahalla": "Turkiston",
       "telefon": "+998 95 012-35-71",
       "malumot": "Oliy, 2024 y. Oʻzbekiston xalqaro islom akademiyasi (kunduzgi), Dinshunoslik sohasi boʻyicha mutaxassis, pedagog",
-      "rasm": "l16.jpg"
+      "rasm": "l16.jpg",
+      "malumot_ru": "Высшее, 2024 г. Международная исламская академия Узбекистана (очно), специалист в области религиоведения, педагог",
+      "malumot_en": "Higher, 2024, International Islamic Academy of Uzbekistan (full-time), Religious Studies specialist, teacher"
     },
     {
       "fio": "Begmamatov Xumoyun Umidjon oʻgʻli",
       "mahalla": "Axillik",
       "telefon": "+998 93 820-00-03",
       "malumot": "Tugallanmagan oliy, 2022 y. Toshkent shahridagi “TMC INSTITUTE TASHKENT” instituti. 5 bosqich (sirtqi), Iqtisdoiyot (tarmoq va soxalari)",
-      "rasm": "l17.jpg"
+      "rasm": "l17.jpg",
+      "malumot_ru": "Незаконченное высшее, 2022 г. Институт «TMC Institute Tashkent», 5 курс (заочно), экономика (по отраслям и сферам)",
+      "malumot_en": "Incomplete higher, 2022, TMC Institute Tashkent, 5th year (part-time), Economics (by sectors)"
     },
     {
       "fio": "Tuvalov Fayzullo Abbos oʻgʻli",
       "mahalla": "Tinchlik",
       "telefon": "+998 99 809-00-97",
       "malumot": "Oliy, 2025 y Milliy universitet Milliy gʻoya va huquq asoslari",
-      "rasm": "l18.jpg"
+      "rasm": "l18.jpg",
+      "malumot_ru": "Высшее, 2025 г. Национальный университет, основы национальной идеи и права",
+      "malumot_en": "Higher, 2025, National University, Fundamentals of National Idea and Law"
     },
     {
       "fio": "Norbayev Ixtiyor Baxtiyor oʻgʻli",
       "mahalla": "Tadbirkor",
       "telefon": "+998 77 318-70-30",
       "malumot": "Oliy, 2026 yil Toshkent Kimyo Texnologiya Insituti Yangiyer filiali Muxandis - mexanik",
-      "rasm": "l19.jpg"
+      "rasm": "l19.jpg",
+      "malumot_ru": "Высшее, 2026 г. Янгиерский филиал Ташкентского химико-технологического института, инженер-механик",
+      "malumot_en": "Higher, 2026, Yangiyer branch of Tashkent Institute of Chemical Technology, Mechanical Engineer"
     },
     {
       "fio": "Tilabov Saydali Kamol oʻgʻli",
       "mahalla": "Quyosh",
       "telefon": "+998 99 477-75-27",
       "malumot": "Oliy, 2022 y. Guliston davlat universiteti (kunduzgi), Fizika",
-      "rasm": "l20.jpg"
+      "rasm": "l20.jpg",
+      "malumot_ru": "Высшее, 2022 г. Гулистанский государственный университет (очно), физика",
+      "malumot_en": "Higher, 2022, Gulistan State University (full-time), Physics"
     },
     {
       "fio": "Seydanov Ablayxan Xolboy oʻgʻli",
       "mahalla": "Elobod",
       "telefon": "+998 99 005-37-33",
       "malumot": "Oliy, 2019 y. Guliston davlat universiteti (kunduzgi), filologiya oʻqituvchisi",
-      "rasm": "l21.jpg"
+      "rasm": "l21.jpg",
+      "malumot_ru": "Высшее, 2019 г. Гулистанский государственный университет (очно), преподаватель филологии",
+      "malumot_en": "Higher, 2019, Gulistan State University (full-time), Philology Teacher"
     },
     {
       "fio": "Usmonov Muxriddin Komil oʻgʻli",
       "mahalla": "Navroʻz",
       "telefon": "+998 77 336-61-12",
       "malumot": "Oliy, 2026 y.Renessans talim (sirtqi), Jaxon iqtisodiyoti va xalqaro iqtisodiy munosabatlar (mintaqalar va faoliyat turlari boʻyicha)",
-      "rasm": "l22.jpg"
+      "rasm": "l22.jpg",
+      "malumot_ru": "Высшее, 2026 г. «Ренессанс таълим» (заочно), мировая экономика и международные экономические отношения",
+      "malumot_en": "Higher, 2026, Renaissance Education (part-time), World Economy and International Economic Relations"
     },
     {
       "fio": "Joʻrabekov Jaxongir Muzaffar oʻgʻli",
       "mahalla": "Ilgʻor",
       "telefon": "+998 90 107-47-31",
       "malumot": "Oliy, 2025 y. Toshkent davlat iqtisodiyot universiteti (sirtqi), raqamli iqtisodiyot ",
-      "rasm": "l23.jpg"
+      "rasm": "l23.jpg",
+      "malumot_ru": "Высшее, 2025 г. Ташкентский государственный экономический университет (заочно), цифровая экономика",
+      "malumot_en": "Higher, 2025, Tashkent State University of Economics (part-time), Digital Economy"
     },
     {
       "fio": "Qodirqulov Elbek Erkin oʻgʻli",
       "mahalla": "Ishonch",
       "telefon": "+998 90 020-38-18",
       "malumot": "Oliy, 2025 y. Guliston Davlat Universiteti Qishloq xoʻjaligi maxsulotlarini saqlash va dastlabki ishlov berish texnologiyasi",
-      "rasm": "l24.jpg"
+      "rasm": "l24.jpg",
+      "malumot_ru": "Высшее, 2025 г. Гулистанский государственный университет, технология хранения и первичной переработки сельхозпродукции",
+      "malumot_en": "Higher, 2025, Gulistan State University, Storage and Primary Processing of Agricultural Products"
     },
     {
       "fio": "Kurolov Elyor Abdulla oʻgʻli",
       "mahalla": "Oq yoʻl",
       "telefon": "+998 97 219-59-55",
       "malumot": "Tugallanmagan oliy, 2021 y. Toshkent ISFT xususiy insituti. 1 bosqich (masofaviy taʼlim) Iqtisodiyot",
-      "rasm": "l25.jpg"
+      "rasm": "l25.jpg",
+      "malumot_ru": "Незаконченное высшее, 2021 г. Частный институт ISFT (Ташкент), 1 курс (дистанционно), экономика",
+      "malumot_en": "Incomplete higher, 2021, ISFT private institute (Tashkent), 1st year (distance learning), Economics"
     },
     {
       "fio": "Xudoyberdiyev Xaqnazar Shuxrat oʻgʻli",
       "mahalla": "Zarshunos",
       "telefon": "+998 91 502-84-84",
       "malumot": "Oliy, 2018 y. Guliston davlat universiteti (sirtqi), jismoniya madaniyat",
-      "rasm": "l26.jpg"
+      "rasm": "l26.jpg",
+      "malumot_ru": "Высшее, 2018 г. Гулистанский государственный университет (заочно), физическая культура",
+      "malumot_en": "Higher, 2018, Gulistan State University (part-time), Physical Education"
     },
     {
       "fio": "Shukirillayev Ayub Sharofuddin oʻgʻli",
       "mahalla": "Furqat",
       "telefon": "+998 94 021-10-17",
       "malumot": "Oliy, 2026 yil, Alfraganus universiteti (sirtqi), Moliya va moliyaviy texnalogiyalar",
-      "rasm": "l27.jpg"
+      "rasm": "l27.jpg",
+      "malumot_ru": "Высшее, 2026 г. Университет «Альфраганус» (заочно), финансы и финансовые технологии",
+      "malumot_en": "Higher, 2026, Alfraganus University (part-time), Finance and Financial Technologies"
     },
     {
       "fio": "Ermanov Botirboy Shodiboy oʻgʻli",
       "mahalla": "Farovon",
       "telefon": "+998 91 505-28-10",
       "malumot": "Tugallanmagan oliy 2022-yil Toshkent davlat Aniq va ichtmoiy fanlar universiteti",
-      "rasm": "l28.jpg"
+      "rasm": "l28.jpg",
+      "malumot_ru": "Незаконченное высшее, 2022 г. Ташкентский университет точных и социальных наук",
+      "malumot_en": "Incomplete higher, 2022, Tashkent University of Exact and Social Sciences"
     },
     {
       "fio": "Xakimov Sanjar Akmal oʻgʻli",
       "mahalla": "Shirin",
       "telefon": "+998 90 681-87-77",
       "malumot": "Oliy, 2024 yil, Guliston davlat universiteti (kunduzgi), Biologiya (turlar bo'yicha)",
-      "rasm": "l29.jpg"
+      "rasm": "l29.jpg",
+      "malumot_ru": "Высшее, 2024 г. Гулистанский государственный университет (очно), биология",
+      "malumot_en": "Higher, 2024, Gulistan State University (full-time), Biology"
     },
     {
       "fio": "Abdalimova Lola Nabijon qizi",
       "mahalla": "Sholikor",
       "telefon": "+998 90 685-95-25",
       "malumot": "2026 yildan, Toshkent Kimyo xalqaro universiteti (kechki)",
-      "rasm": "l30.jpg"
+      "rasm": "l30.jpg",
+      "malumot_ru": "С 2026 г. Ташкентский международный университет химии (вечерняя форма)",
+      "malumot_en": "Since 2026, Tashkent International University of Chemistry (evening)"
     },
     {
       "fio": "Samatov Xolmurod Isroil oʻgʻli",
       "mahalla": "Paxtakor",
       "telefon": "+998 91 509-60-33",
       "malumot": "Toshkent shaxar Kimyo texnologiyalari universiteti 2-bosqich talabasi (tugallanmagan oliy)",
-      "rasm": "l31.jpg"
+      "rasm": "l31.jpg",
+      "malumot_ru": "Ташкентский химико-технологический университет, студент 2 курса (незаконченное высшее)",
+      "malumot_en": "Tashkent University of Chemical Technology, 2nd-year student (incomplete higher)"
     },
     {
       "fio": "Sulaymonov Diyorbek Shuxrat oʻgʻli",
       "mahalla": "Islomobod",
       "telefon": "+998 90 402-42-52",
       "malumot": "Oliy, 2026 y. Guliston davlat universiteti (sirtqi), jismoniya madaniyat",
-      "rasm": "l32.jpg"
+      "rasm": "l32.jpg",
+      "malumot_ru": "Высшее, 2026 г. Гулистанский государственный университет (заочно), физическая культура",
+      "malumot_en": "Higher, 2026, Gulistan State University (part-time), Physical Education"
     },
     {
       "fio": "Allayorov Muhammad Akbar oʻgʻli",
       "mahalla": "Bahor",
       "telefon": "+998 94 202-01-51",
       "malumot": "Oliy, 2023 y. Guliston davlat Universitet (kunduzgi), Menejment (tarmoqlar va sohalar bo‘yicha",
-      "rasm": "l33.jpg"
+      "rasm": "l33.jpg",
+      "malumot_ru": "Высшее, 2023 г. Гулистанский государственный университет (очно), менеджмент (по отраслям и сферам)",
+      "malumot_en": "Higher, 2023, Gulistan State University (full-time), Management (by sectors)"
     },
     {
       "fio": "Shavqiyev Ravshanbek Xosilbek oʻgʻli",
       "mahalla": "Ziyokor",
       "telefon": "+998 91 502-41-41",
       "malumot": "Oliy, 2018 y. Jizzax pedagogika instituti, (kunduzgi) mexnat taʼlimi",
-      "rasm": "l34.jpg"
+      "rasm": "l34.jpg",
+      "malumot_ru": "Высшее, 2018 г. Джизакский педагогический институт (очно), трудовое обучение",
+      "malumot_en": "Higher, 2018, Jizzakh Pedagogical Institute (full-time), Technology Education"
     },
     {
       "fio": "Ummatqulov Boburjon Botir oʻgʻli",
       "mahalla": "Oqibat",
       "telefon": "+998 94 001-70-33",
       "malumot": "Oliy, 2025 y. Toshkent davlat oʻzbek tili va adabiyoti universiteti, Amaliy filologiya",
-      "rasm": "l35.jpg"
+      "rasm": "l35.jpg",
+      "malumot_ru": "Высшее, 2025 г. Ташкентский государственный университет узбекского языка и литературы, прикладная филология",
+      "malumot_en": "Higher, 2025, Tashkent State University of Uzbek Language and Literature, Applied Philology"
     },
     {
       "fio": "Akramov Bekali Furqatjon oʻgʻli",
       "mahalla": "Beshbuloq",
       "telefon": "+998 99 104-44-77",
       "malumot": "Oliy, 2021 y. Jizzax politexnika instituti (kunduzgi), hizmatlar sohasi",
-      "rasm": "l36.jpg"
+      "rasm": "l36.jpg",
+      "malumot_ru": "Высшее, 2021 г. Джизакский политехнический институт (очно), сфера услуг",
+      "malumot_en": "Higher, 2021, Jizzakh Polytechnic Institute (full-time), Service Industry"
     },
     {
       "fio": "Qodirov Abbos Komil oʻgʻli",
       "mahalla": "Matonat",
       "telefon": "+998 88 248-29-29",
       "malumot": "Oliy, 2024 y Guliston davlat universiteti Iqtisodiyot (tarmoqlar va sohalar boʻyicha)",
-      "rasm": "l37.jpg"
+      "rasm": "l37.jpg",
+      "malumot_ru": "Высшее, 2024 г. Гулистанский государственный университет, экономика (по отраслям и сферам)",
+      "malumot_en": "Higher, 2024, Gulistan State University, Economics (by sectors)"
     },
     {
       "fio": "Qambaraliyev Lazizali Akbaraliyevich",
       "mahalla": "Yoshlik",
       "telefon": "+998 95 664-44-40",
       "malumot": "Tugalanmagan oliy, Toshkent davlat Agrar universiteti (Sirtqi). Ipakchilik va tutchilik",
-      "rasm": "l38.jpg"
+      "rasm": "l38.jpg",
+      "malumot_ru": "Незаконченное высшее, Ташкентский государственный аграрный университет (заочно), шелководство и шелковицеводство",
+      "malumot_en": "Incomplete higher, Tashkent State Agrarian University (part-time), Sericulture and Mulberry Growing"
     }
   ]
 }

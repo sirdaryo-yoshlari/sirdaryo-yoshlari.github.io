@@ -8,51 +8,87 @@
       "malumot": [
         {
           "nomi": "Ma’lumoti",
-          "qiymat": "Oliy — Guliston davlat universiteti (2020)"
+          "qiymat": "Oliy — Guliston davlat universiteti (2020)",
+          "nomi_ru": "Образование",
+          "nomi_en": "Education",
+          "qiymat_ru": "Высшее — Гулистанский государственный университет (2020)",
+          "qiymat_en": "Higher — Gulistan State University (2020)"
         },
         {
           "nomi": "Chet tillari",
-          "qiymat": "Rus tili, ingliz tili"
+          "qiymat": "Rus tili, ingliz tili",
+          "nomi_ru": "Иностранные языки",
+          "nomi_en": "Foreign languages",
+          "qiymat_ru": "Русский, английский",
+          "qiymat_en": "Russian, English"
         },
         {
           "nomi": "Lavozimda",
-          "qiymat": "2024-yildan"
+          "qiymat": "2024-yildan",
+          "nomi_ru": "В должности",
+          "nomi_en": "In office",
+          "qiymat_ru": "с 2024 года",
+          "qiymat_en": "since 2024"
         },
         {
           "nomi": "Davlat mukofoti",
-          "qiymat": "“O‘zbekiston Respublikasi mustaqilligining 35 yilligi” esdalik nishoni"
+          "qiymat": "“O‘zbekiston Respublikasi mustaqilligining 35 yilligi” esdalik nishoni",
+          "nomi_ru": "Государственная награда",
+          "nomi_en": "State award",
+          "qiymat_ru": "Памятный знак «35 лет независимости Республики Узбекистан»",
+          "qiymat_en": "Commemorative badge “35th Anniversary of Independence of the Republic of Uzbekistan”"
         },
         {
           "nomi": "Bog‘lanish uchun",
-          "qiymat": "+998 77 337-41-41"
+          "qiymat": "+998 77 337-41-41",
+          "nomi_ru": "Для связи",
+          "nomi_en": "Contact"
         }
       ],
       "mehnat": [
         {
           "yillar": "2016–2020",
-          "matn": "Guliston davlat universiteti talabasi"
+          "matn": "Guliston davlat universiteti talabasi",
+          "matn_ru": "Студент Гулистанского государственного университета",
+          "matn_en": "Student, Gulistan State University"
         },
         {
           "yillar": "2019–2020",
-          "matn": "Sirdaryo tumanidagi 15-umumiy o‘rta ta’lim maktabi yoshlar yetakchisi"
+          "matn": "Sirdaryo tumanidagi 15-umumiy o‘rta ta’lim maktabi yoshlar yetakchisi",
+          "matn_ru": "Молодёжный лидер общеобразовательной школы №15 Сырдарьинского района",
+          "matn_en": "Youth leader, Secondary School No. 15, Sirdaryo District"
         },
         {
           "yillar": "2020–2021",
-          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi bandlik va tadbirkorlik bo‘yicha bosh mutaxassisi"
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi bandlik va tadbirkorlik bo‘yicha bosh mutaxassisi",
+          "matn_ru": "Главный специалист по занятости и предпринимательству Сырдарьинского районного отдела Агентства по делам молодёжи",
+          "matn_en": "Chief Specialist for Employment and Entrepreneurship, Sirdaryo District Department, Youth Affairs Agency"
         },
         {
           "yillar": "2021–2022",
-          "matn": "Sirdaryo tumani 21-umumiy o‘rta ta’lim maktabi ma’naviy-ma’rifiy ishlar bo‘yicha direktor o‘rinbosari"
+          "matn": "Sirdaryo tumani 21-umumiy o‘rta ta’lim maktabi ma’naviy-ma’rifiy ishlar bo‘yicha direktor o‘rinbosari",
+          "matn_ru": "Заместитель директора по духовно-просветительской работе школы №21 Сырдарьинского района",
+          "matn_en": "Deputy Director for Educational Affairs, School No. 21, Sirdaryo District"
         },
         {
           "yillar": "2022–2024",
-          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi mahallada yoshlar bilan ishlash, “Yoshlar daftari” va “Yoshlar balansi”ni muvofiqlashtirish sho‘basi mudiri"
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi mahallada yoshlar bilan ishlash, “Yoshlar daftari” va “Yoshlar balansi”ni muvofiqlashtirish sho‘basi mudiri",
+          "matn_ru": "Заведующий сектором по работе с молодёжью в махаллях и координации «Молодёжной тетради» и «Молодёжного баланса» Сырдарьинского районного отдела Агентства по делам молодёжи",
+          "matn_en": "Head of the Sector for mahalla youth work and coordination of the “Youth Notebook” and “Youth Balance”, Sirdaryo District Department, Youth Affairs Agency"
         },
         {
           "yillar": "2024 – h.v.",
-          "matn": "O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi boshlig‘i"
+          "matn": "O‘zbekiston Respublikasi Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi boshlig‘i",
+          "matn_ru": "Начальник Сырдарьинского районного отдела Агентства по делам молодёжи Республики Узбекистан",
+          "matn_en": "Head of the Sirdaryo District Department of the Youth Affairs Agency of the Republic of Uzbekistan",
+          "yillar_ru": "2024 – н.в.",
+          "yillar_en": "2024 – present"
         }
-      ]
+      ],
+      "lavozim_ru": "Начальник Сырдарьинского районного отдела Агентства по делам молодёжи Республики Узбекистан",
+      "lavozim_en": "Head of the Sirdaryo District Department of the Youth Affairs Agency of the Republic of Uzbekistan",
+      "qisqa_ru": "Начальник отдела",
+      "qisqa_en": "Head of Department"
     },
     {
       "fio": "Azimboyev Azizbek Abdumurod oʻgʻli",
@@ -62,43 +98,77 @@
       "malumot": [
         {
           "nomi": "Ma’lumoti",
-          "qiymat": "Tugallanmagan oliy — Toshkent amaliy fanlar universiteti (sirtqi)"
+          "qiymat": "Tugallanmagan oliy — Toshkent amaliy fanlar universiteti (sirtqi)",
+          "nomi_ru": "Образование",
+          "nomi_en": "Education",
+          "qiymat_ru": "Незаконченное высшее — Ташкентский университет прикладных наук (заочно)",
+          "qiymat_en": "Incomplete higher — Tashkent University of Applied Sciences (part-time)"
         },
         {
           "nomi": "Davlat mukofoti",
-          "qiymat": "“O‘zbekiston belgisi” ko‘krak nishoni"
+          "qiymat": "“O‘zbekiston belgisi” ko‘krak nishoni",
+          "nomi_ru": "Государственная награда",
+          "nomi_en": "State award",
+          "qiymat_ru": "Нагрудный знак «Ўзбекистон белгиси»",
+          "qiymat_en": "“O‘zbekiston belgisi” breast badge"
         },
         {
           "nomi": "Lavozimda",
-          "qiymat": "2026-yildan"
+          "qiymat": "2026-yildan",
+          "nomi_ru": "В должности",
+          "nomi_en": "In office",
+          "qiymat_ru": "с 2026 года",
+          "qiymat_en": "since 2026"
         },
         {
           "nomi": "Chet tillari",
-          "qiymat": "Turk tili, ingliz tili"
+          "qiymat": "Turk tili, ingliz tili",
+          "nomi_ru": "Иностранные языки",
+          "nomi_en": "Foreign languages",
+          "qiymat_ru": "Турецкий, английский",
+          "qiymat_en": "Turkish, English"
         },
         {
           "nomi": "Bog‘lanish uchun",
-          "qiymat": "+998 91 504-31-90"
+          "qiymat": "+998 91 504-31-90",
+          "nomi_ru": "Для связи",
+          "nomi_en": "Contact"
         }
       ],
       "mehnat": [
         {
           "yillar": "2022 – h.v.",
-          "matn": "Toshkent amaliy fanlar universiteti tarix fakulteti talabasi (sirtqi)"
+          "matn": "Toshkent amaliy fanlar universiteti tarix fakulteti talabasi (sirtqi)",
+          "matn_ru": "Студент исторического факультета Ташкентского университета прикладных наук (заочно)",
+          "matn_en": "Student, Faculty of History, Tashkent University of Applied Sciences (part-time)",
+          "yillar_ru": "2022 – н.в.",
+          "yillar_en": "2022 – present"
         },
         {
           "yillar": "2022–2023",
-          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi ish yurituvchisi"
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi ish yurituvchisi",
+          "matn_ru": "Делопроизводитель Сырдарьинского районного отдела Агентства по делам молодёжи",
+          "matn_en": "Clerk, Sirdaryo District Department, Youth Affairs Agency"
         },
         {
           "yillar": "2023–2026",
-          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani «Islomobod» mahallasi yoshlar yetakchisi"
+          "matn": "Yoshlar ishlari agentligi Sirdaryo tumani «Islomobod» mahallasi yoshlar yetakchisi",
+          "matn_ru": "Молодёжный лидер махалли «Исломобод» Сырдарьинского района (Агентство по делам молодёжи)",
+          "matn_en": "Youth leader of Islomobod mahalla, Sirdaryo District (Youth Affairs Agency)"
         },
         {
           "yillar": "2026 – h.v.",
-          "matn": "Sirdaryo tumani hokimligi bosh mutaxassisi (mahallalardagi yoshlar yetakchilari bilan ishlash)"
+          "matn": "Sirdaryo tumani hokimligi bosh mutaxassisi (mahallalardagi yoshlar yetakchilari bilan ishlash)",
+          "matn_ru": "Главный специалист хокимията Сырдарьинского района (работа с молодёжными лидерами махаллей)",
+          "matn_en": "Chief Specialist, Sirdaryo District Khokimiyat (work with mahalla youth leaders)",
+          "yillar_ru": "2026 – н.в.",
+          "yillar_en": "2026 – present"
         }
-      ]
+      ],
+      "lavozim_ru": "Главный специалист хокимията Сырдарьинского района по работе с молодёжными лидерами махаллей, организации досуга молодёжи и повышению активности женщин",
+      "lavozim_en": "Chief Specialist of the Sirdaryo District Khokimiyat for work with mahalla youth leaders, youth leisure and women’s engagement",
+      "qisqa_ru": "Главный специалист",
+      "qisqa_en": "Chief Specialist"
     }
   ]
 }

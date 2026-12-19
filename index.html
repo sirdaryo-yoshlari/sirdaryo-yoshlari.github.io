@@ -491,7 +491,7 @@ const D2={ru:{},en:{}};
 ["Foydali havolalar","Полезные ссылки","Useful links"],["O‘zbekiston Prezidenti rasmiy sayti","Официальный сайт Президента Узбекистана","Official website of the President of Uzbekistan"],["Qonunchilik ma’lumotlari bazasi","Национальная база данных законодательства","National legislation database"],["Davlat xizmatlari portali","Портал государственных услуг","Public services portal"],
 ["Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart","При использовании материалов ссылка на источник обязательна","Source attribution is required when using materials"],
 ["Mehnat faoliyati","Трудовая деятельность","Work experience"],["Ma’lumoti","Образование","Education"],["Mutaxassisligi","Специальность","Specialty"],["Chet tillari","Иностранные языки","Foreign languages"],["Lavozimda","В должности","In office"],["Davlat mukofoti","Государственная награда","State award"],
-["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Xaritada","На карте","On the map"],["📍 Sirdaryo tumani hokimligi binosi","📍 Здание хокимията Сырдарьинского района","📍 Sirdaryo District Khokimiyat building"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy","Сырдарьинский район, ул. Узбекистан, 98","98 O‘zbekiston street, Sirdaryo district"],["🧭 Yo‘l ko‘rsatish","🧭 Проложить маршрут","🧭 Get directions"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
+["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Xaritada","На карте","On the map"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy (tuman hokimligi binosi)","Сырдарьинский район, ул. Узбекистан, 98 (здание районного хокимията)","98 O‘zbekiston St., Sirdaryo District (District Khokimiyat building)"],["Dushanba – Juma, 09:00 – 18:00","Понедельник – Пятница, 09:00 – 18:00","Monday – Friday, 09:00 – 18:00"],["Ma’lumot kiritilmoqda","Уточняется","To be updated"],["📍 Sirdaryo tumani hokimligi binosi","📍 Здание хокимията Сырдарьинского района","📍 Sirdaryo District Khokimiyat building"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy","Сырдарьинский район, ул. Узбекистан, 98","98 O‘zbekiston street, Sirdaryo district"],["🧭 Yo‘l ko‘rsatish","🧭 Проложить маршрут","🧭 Get directions"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
 ].forEach(([u,r,e])=>{D2.ru[u]=r;D2.en[u]=e});
 const PH={ru:'Поиск по махалле или Ф.И.О.',en:'Search by mahalla or name'};
 function lat2cyr(s){
@@ -527,6 +527,7 @@ document.documentElement.lang={uz:'uz',uzc:'uz-Cyrl',ru:'ru',en:'en'}[LANG];
 document.title=LANG==='uzc'?lat2cyr(T.title):T.title;
 
 const EMBLEM="emblem.png";
+const TR=(o,k)=>{const v=(LANG==='ru'||LANG==='en')&&o&&o[k+'_'+LANG];return v?`<span class="notr">${esc(v)}</span>`:esc(o&&o[k])};
 const OY=T.oy, OYQ=T.oyq, HAFTA=T.hafta;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const src=u=>u?String(u).replace(/^\//,''):'';
@@ -549,21 +550,23 @@ const RAHBAR=r.items||[], Y=y.items||[], A=a||{};
 
 /* news */
 const card=x=>{const d=pd(x.sana);return `<article class="nc"><div class="im">${x.rasm?`<img src="${esc(src(x.rasm))}" alt="">`:`<img class="wm" src="${EMBLEM}" alt="">`}</div>
-<div class="box"><div class="row1"><div class="dd"><b>${d.getDate()}</b><small>${OY[d.getMonth()]}</small></div><h3>${esc(x.sarlavha)}</h3></div><p>${esc(x.matn)}</p><div class="ft"><span>${dnum(d)}</span><span>${esc(x.teg||'Yangiliklar')}</span></div></div></article>`};
-$('news').innerHTML=NEWS.slice(0,2).map(card).join('')+`<div class="nlist">${NEWS.slice(2,7).map(x=>{const d=pd(x.sana);return `<div class="ni" title="${esc(x.matn)}"><div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${OYQ[d.getMonth()]}</small></div><h4>“${esc(x.sarlavha)}”</h4></div>`}).join('')||(NEWS.length<3?`<p style="color:var(--muted);font-size:13.5px">${T.nonews}</p>`:'')}</div>`;
+<div class="box"><div class="row1"><div class="dd"><b>${d.getDate()}</b><small>${OY[d.getMonth()]}</small></div><h3>${TR(x,'sarlavha')}</h3></div><p>${TR(x,'matn')}</p><div class="ft"><span>${dnum(d)}</span><span>${x.teg?TR(x,'teg'):'Yangiliklar'}</span></div></div></article>`};
+$('news').innerHTML=NEWS.slice(0,2).map(card).join('')+`<div class="nlist">${NEWS.slice(2,7).map(x=>{const d=pd(x.sana);return `<div class="ni" title="${esc(x.matn)}"><div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${OYQ[d.getMonth()]}</small></div><h4>“${TR(x,'sarlavha')}”</h4></div>`}).join('')||(NEWS.length<3?`<p style="color:var(--muted);font-size:13.5px">${T.nonews}</p>`:'')}</div>`;
 
 /* qabul */
 const nextQ=QABUL.find(x=>x.d>=today);
 $('hsQ').textContent=QABUL.filter(x=>x.d>=today).length;
+const QJ=s=>{if(LANG!=='ru'&&LANG!=='en')return esc(s);const m=String(s).match(/^«(.+?)» MFY binosi$/);if(!m)return esc(s);return `<span class="notr">${LANG==='ru'?`здание махалли «${lat2cyr(m[1])}»`:`${esc(m[1])} mahalla building`}</span>`};
+const QK=s=>{if(LANG!=='ru'&&LANG!=='en')return esc(s);const[p,r]=String(s).split(' — ');const RL={'bo‘lim boshlig‘i':['начальник отдела','Head of Department'],'bosh mutaxassis':['главный специалист','Chief Specialist']}[(r||'').trim()];const nm=LANG==='ru'?lat2cyr(p):p;return `<span class="notr">${esc(nm)}${r?' — '+esc(RL?RL[LANG==='ru'?0:1]:r):''}</span>`};
 function drawQ(f){
   const L=QABUL.filter(x=>f==='all'||(f==='up'?x.d>=today:x.d<today)).slice(0,f==='up'?8:50);
-  $('qlist').innerHTML=L.map(x=>`<div class="ev ${x.d<today?'past':''} ${x===nextQ?'next':''}"><div class="d"><b>${String(x.d.getDate()).padStart(2,'0')}</b><small>${OYQ[x.d.getMonth()]}</small></div><div class="t"><b>${esc(x.joy)}</b><span>${HAFTA[x.d.getDay()]}, ${esc(x.vaqt)} · ${esc(x.kim)}</span></div>${x===nextQ?`<span class="bdg">${T.next}</span>`:x.d<today?`<span class="bdg" style="color:#777;background:#eee">${T.past}</span>`:''}</div>`).join('')||`<p style="color:var(--muted)">${T.none}</p>`;
+  $('qlist').innerHTML=L.map(x=>`<div class="ev ${x.d<today?'past':''} ${x===nextQ?'next':''}"><div class="d"><b>${String(x.d.getDate()).padStart(2,'0')}</b><small>${OYQ[x.d.getMonth()]}</small></div><div class="t"><b>${QJ(x.joy)}</b><span>${HAFTA[x.d.getDay()]}, ${esc(x.vaqt)} · ${QK(x.kim)}</span></div>${x===nextQ?`<span class="bdg">${T.next}</span>`:x.d<today?`<span class="bdg" style="color:#777;background:#eee">${T.past}</span>`:''}</div>`).join('')||`<p style="color:var(--muted)">${T.none}</p>`;
 }
 $('qtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('qtabs').children].forEach(c=>c.classList.toggle('on',c===b));drawQ(b.dataset.f);applyLang($('qlist'))};
 drawQ('up');
 if(nextQ){
-  $('nDate').textContent=fmt(nextQ.d);$('nInfo').innerHTML=`${esc(nextQ.joy)} · ${esc(nextQ.vaqt)}<br><span style="opacity:.8;font-size:13.5px">${esc(nextQ.kim)}</span>`;
-  $('tick').innerHTML=T.tick(fmt(nextQ.d),esc(nextQ.vaqt),esc(nextQ.joy)).map(s=>`<span>${s}</span>`).join('');
+  $('nDate').textContent=fmt(nextQ.d);$('nInfo').innerHTML=`${QJ(nextQ.joy)} · ${esc(nextQ.vaqt)}<br><span style="opacity:.8;font-size:13.5px">${QK(nextQ.kim)}</span>`;
+  $('tick').innerHTML=T.tick(fmt(nextQ.d),esc(nextQ.vaqt),QJ(nextQ.joy)).map(s=>`<span>${s}</span>`).join('');
   const m=nextQ.vaqt.match(/(\d{1,2}):(\d{2})/),TT=new Date(nextQ.d);if(m)TT.setHours(+m[1],+m[2]);
   const tk=()=>{let s=Math.max(0,(TT-new Date())/1000);const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);
     $('cd').innerHTML=[[D,LANG==='uzc'?lat2cyr(T.cd[0]):T.cd[0]],[H,LANG==='uzc'?lat2cyr(T.cd[1]):T.cd[1]],[M,LANG==='uzc'?lat2cyr(T.cd[2]):T.cd[2]],[Math.floor(s%60),LANG==='uzc'?lat2cyr(T.cd[3]):T.cd[3]]].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};tk();setInterval(tk,1000);
@@ -571,9 +574,9 @@ if(nextQ){
 
 /* rahbariyat */
 $('leaders').innerHTML=RAHBAR.map(x=>`<article class="staff"><div class="ph"><img src="${src(x.rasm)||EMBLEM}" alt="${esc(x.fio)}"></div><div class="inf">
-<div class="ps">${esc(x.qisqa)}</div><h3>${esc(x.fio)}</h3><p style="color:var(--muted);font-size:13.5px;margin:-6px 0 16px">${esc(x.lavozim)}</p>
-<dl class="kv">${(x.malumot||[]).map(k=>`<div><dt>${esc(k.nomi)}</dt><dd>${esc(k.qiymat)}</dd></div>`).join('')}</dl>
-<details><summary>Mehnat faoliyati</summary><ul class="tl">${(x.mehnat||[]).map(m=>`<li><b>${esc(m.yillar)}</b><span>${esc(m.matn)}</span></li>`).join('')}</ul></details></div></article>`).join('');
+<div class="ps">${TR(x,'qisqa')}</div><h3>${esc(x.fio)}</h3><p style="color:var(--muted);font-size:13.5px;margin:-6px 0 16px">${TR(x,'lavozim')}</p>
+<dl class="kv">${(x.malumot||[]).map(k=>`<div><dt>${TR(k,'nomi')}</dt><dd>${TR(k,'qiymat')}</dd></div>`).join('')}</dl>
+<details><summary>Mehnat faoliyati</summary><ul class="tl">${(x.mehnat||[]).map(m=>`<li><b>${TR(m,'yillar')}</b><span>${TR(m,'matn')}</span></li>`).join('')}</ul></details></div></article>`).join('');
 
 /* yetakchilar */
 const norm=s=>String(s).toLowerCase().replace(/['‘’ʻʼ`]/g,'');
@@ -584,7 +587,7 @@ drawY();$('q').oninput=e=>{drawY(e.target.value);applyLang($('ygrid'))};
 const modal=$('modal');
 $('ygrid').onclick=e=>{const c=e.target.closest('.yc');if(!c)return;const x=Y[+c.dataset.i];
   $('mImg').src=src(x.rasm)||EMBLEM;$('mNo').textContent=T.mno(+c.dataset.i+1,x.mahalla);$('mName').textContent=x.fio;
-  $('mDl').innerHTML=`<div><dt>${T.m1}</dt><dd>${esc(T.m1v(x.mahalla))}</dd></div><div><dt>${T.m2}</dt><dd>${esc(x.malumot)}</dd></div><div><dt>${T.m3}</dt><dd><a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--blue);font-weight:700">${esc(x.telefon)}</a></dd></div>`;
+  $('mDl').innerHTML=`<div><dt>${T.m1}</dt><dd>${esc(T.m1v(x.mahalla))}</dd></div><div><dt>${T.m2}</dt><dd>${TR(x,'malumot')}</dd></div><div><dt>${T.m3}</dt><dd><a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--blue);font-weight:700">${esc(x.telefon)}</a></dd></div>`;
   applyLang(modal);modal.classList.add('on')};
 modal.onclick=e=>{if(e.target===modal||e.target.id==='mx')modal.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
