@@ -324,6 +324,27 @@ footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
 .mapbtn:hover{text-decoration:none!important;transform:translateY(-1px)}
 @media(max-width:1000px){footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){footer .wrap{grid-template-columns:1fr}}
+
+#murojaat .mgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+.minfo{background:linear-gradient(135deg,#0b2f6e,#1c56b4);color:#fff;border-radius:18px;padding:30px;box-shadow:var(--sh)}
+.minfo h3{font-size:22px;line-height:1.3;margin-bottom:10px}.minfo p{color:#dbe6fa}.minfo ul{list-style:none;margin-top:16px;display:grid;gap:8px;color:#eaf1ff}
+.mform{background:#fff;border-radius:18px;padding:26px;box-shadow:var(--sh);display:grid;gap:14px}
+.mform label{display:grid;gap:6px;font-size:12.5px;font-weight:700;text-transform:uppercase;color:#4a5363}
+.mform input,.mform select,.mform textarea{font:inherit;font-size:15px;text-transform:none;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#f9fbfe;outline:none}
+.mform input:focus,.mform select:focus,.mform textarea:focus{border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(28,86,180,.12)}
+.mform .r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mform .chk{display:flex;align-items:flex-start;gap:10px;text-transform:none;font-weight:500;font-size:13.5px;color:#4a5363}
+.mform .chk input{margin-top:3px;width:18px;height:18px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.sbtn{background:var(--blue)!important;color:#fff!important;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700}
+.sbtn:disabled{opacity:.6;cursor:wait}
+.mmsg{font-size:14px;font-weight:600;border-radius:10px;padding:0}
+.mmsg.ok{background:#e7f6ec;color:#15803d;padding:12px 14px}.mmsg.err{background:#fdecec;color:#b42318;padding:12px 14px}
+.nc,.ni{cursor:pointer}
+.nmb{grid-template-columns:1fr;max-width:760px}.nmb img{width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin-bottom:14px;min-height:0}
+.nmb .c{padding:26px}.nmb h3{font-size:22px;color:var(--blue);margin:6px 0 12px;line-height:1.3}.nmb p{white-space:pre-line;color:#333}
+@media(max-width:1000px){#murojaat .mgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.mform .r2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,6 +379,7 @@ footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
     <a href="#qabul">Sayyor qabul</a>
     <a href="#rahbariyat">Rahbariyat</a>
     <a href="#yetakchilar">Mahalla yetakchilari</a>
+    <a href="#murojaat">Murojaat</a>
     <a href="#faoliyat">Faoliyat</a>
     <a href="#aloqa">Bog‘lanish</a>
   </nav>
@@ -375,7 +397,7 @@ footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
     </div>
     <div class="hstats">
       <div><b>38</b><span>mahalla</span></div>
-      <div><b>38</b><span>yoshlar yetakchisi</span></div>
+      <div><b id="hsM">—</b><span>kelib tushgan murojaat</span></div>
       <div><b id="hsQ">—</b><span>rejadagi sayyor qabul</span></div>
       <div><b>1093</b><span>ishonch telefoni</span></div>
     </div>
@@ -416,6 +438,28 @@ footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
   <div class="ygrid dyn" id="ygrid"></div>
 </div></section>
 
+<section id="murojaat"><div class="wrap">
+  <div class="h"><h2>Murojaat yuborish</h2></div>
+  <div class="mgrid">
+    <div class="minfo">
+      <h3>Savolingiz, taklifingiz yoki muammoingiz bormi?</h3>
+      <p>Murojaatingizni shu yerdan yuboring. Bo‘lim mas’ul xodimi uni ko‘rib chiqib, ko‘rsatgan telefon raqamingiz orqali siz bilan bog‘lanadi.</p>
+      <ul><li>✔ Murojaatlar faqat bo‘lim xodimlariga ko‘rinadi</li><li>✔ Har bir murojaatga raqam beriladi</li><li>✔ Shoshilinch holatda: ishonch telefoni <b>1093</b></li></ul>
+    </div>
+    <form id="mform" class="mform" novalidate>
+      <div class="r2"><label>F.I.Sh.<input name="fio" required minlength="3" maxlength="100" autocomplete="name"></label>
+      <label>Telefon raqamingiz<input name="telefon" required type="tel" minlength="7" maxlength="30" placeholder="+998 __ ___-__-__" autocomplete="tel"></label></div>
+      <div class="r2"><label>Mahallangiz<select name="mahalla" id="mMah"><option value="">— tanlang —</option></select></label>
+      <label>Murojaat mavzusi<select name="mavzu"><option>Ish va bandlik</option><option>Ta’lim</option><option>Tadbirkorlik</option><option>Ijtimoiy yordam</option><option>Sport va madaniyat</option><option>Uy-joy</option><option>Boshqa</option></select></label></div>
+      <label>Murojaat matni<textarea name="matn" required minlength="10" maxlength="3000" rows="5"></textarea></label>
+      <input name="sayt" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" name="rozilik" required> Shaxsiy ma’lumotlarim murojaatni ko‘rib chiqish uchun ishlatilishiga roziman</label>
+      <button type="submit" class="hbtn w sbtn" id="mBtn">📨 Murojaatni yuborish</button>
+      <div id="mMsg" class="mmsg" role="status"></div>
+    </form>
+  </div>
+</div></section>
+
 <section id="faoliyat"><div class="wrap">
   <div class="h"><h2>Faoliyat yo‘nalishlari</h2></div>
   <div class="lgrid">
@@ -451,6 +495,7 @@ footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
 </footer>
 
 <div class="modal" id="modal"><div class="mb"><button class="x" id="mx" aria-label="Yopish">×</button><img id="mImg" alt=""><div class="c"><div id="mNo" class="dyn" style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase"></div><h3 id="mName" class="dyn"></h3><dl id="mDl" class="dyn"></dl></div></div></div>
+<div class="modal" id="nmodal"><div class="mb nmb"><button class="x" id="nx" aria-label="Yopish">×</button><div class="c" id="nbody"></div></div></div>
 <button class="totop" id="totop" aria-label="Yuqoriga">↑</button>
 
 <script>
@@ -491,7 +536,13 @@ const D2={ru:{},en:{}};
 ["Foydali havolalar","Полезные ссылки","Useful links"],["O‘zbekiston Prezidenti rasmiy sayti","Официальный сайт Президента Узбекистана","Official website of the President of Uzbekistan"],["Qonunchilik ma’lumotlari bazasi","Национальная база данных законодательства","National legislation database"],["Davlat xizmatlari portali","Портал государственных услуг","Public services portal"],
 ["Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart","При использовании материалов ссылка на источник обязательна","Source attribution is required when using materials"],
 ["Mehnat faoliyati","Трудовая деятельность","Work experience"],["Ma’lumoti","Образование","Education"],["Mutaxassisligi","Специальность","Specialty"],["Chet tillari","Иностранные языки","Foreign languages"],["Lavozimda","В должности","In office"],["Davlat mukofoti","Государственная награда","State award"],
-["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Xaritada","На карте","On the map"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy (tuman hokimligi binosi)","Сырдарьинский район, ул. Узбекистан, 98 (здание районного хокимията)","98 O‘zbekiston St., Sirdaryo District (District Khokimiyat building)"],["Dushanba – Juma, 09:00 – 18:00","Понедельник – Пятница, 09:00 – 18:00","Monday – Friday, 09:00 – 18:00"],["Ma’lumot kiritilmoqda","Уточняется","To be updated"],["📍 Sirdaryo tumani hokimligi binosi","📍 Здание хокимията Сырдарьинского района","📍 Sirdaryo District Khokimiyat building"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy","Сырдарьинский район, ул. Узбекистан, 98","98 O‘zbekiston street, Sirdaryo district"],["🧭 Yo‘l ko‘rsatish","🧭 Проложить маршрут","🧭 Get directions"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
+["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Xaritada","На карте","On the map"],["Murojaat","Обращение","Appeal"],["Murojaat yuborish","Отправить обращение","Send an appeal"],["kelib tushgan murojaat","поступивших обращений","appeals received"],
+["Savolingiz, taklifingiz yoki muammoingiz bormi?","Есть вопрос, предложение или проблема?","Have a question, suggestion or problem?"],
+["Murojaatingizni shu yerdan yuboring. Bo‘lim mas’ul xodimi uni ko‘rib chiqib, ko‘rsatgan telefon raqamingiz orqali siz bilan bog‘lanadi.","Отправьте обращение здесь. Ответственный сотрудник отдела рассмотрит его и свяжется с вами по указанному номеру телефона.","Send your appeal here. A responsible staff member will review it and contact you by the phone number you provide."],
+["✔ Murojaatlar faqat bo‘lim xodimlariga ko‘rinadi","✔ Обращения видят только сотрудники отдела","✔ Appeals are visible only to department staff"],["✔ Har bir murojaatga raqam beriladi","✔ Каждому обращению присваивается номер","✔ Every appeal gets a reference number"],["✔ Shoshilinch holatda: ishonch telefoni","✔ В срочных случаях: телефон доверия","✔ Urgent cases: hotline"],
+["F.I.Sh.","Ф.И.О.","Full name"],["Telefon raqamingiz","Ваш номер телефона","Your phone number"],["Mahallangiz","Ваша махалля","Your mahalla"],["Murojaat mavzusi","Тема обращения","Subject"],["Murojaat matni","Текст обращения","Appeal text"],
+["— tanlang —","— выберите —","— select —"],["Ish va bandlik","Работа и занятость","Jobs and employment"],["Ta’lim","Образование","Education"],["Tadbirkorlik","Предпринимательство","Entrepreneurship"],["Ijtimoiy yordam","Социальная помощь","Social support"],["Sport va madaniyat","Спорт и культура","Sports and culture"],["Uy-joy","Жильё","Housing"],["Boshqa","Другое","Other"],
+["Shaxsiy ma’lumotlarim murojaatni ko‘rib chiqish uchun ishlatilishiga roziman","Я согласен(на) на использование моих данных для рассмотрения обращения","I agree to my personal data being used to process this appeal"],["📨 Murojaatni yuborish","📨 Отправить обращение","📨 Send appeal"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy (tuman hokimligi binosi)","Сырдарьинский район, ул. Узбекистан, 98 (здание районного хокимията)","98 O‘zbekiston St., Sirdaryo District (District Khokimiyat building)"],["Dushanba – Juma, 09:00 – 18:00","Понедельник – Пятница, 09:00 – 18:00","Monday – Friday, 09:00 – 18:00"],["Ma’lumot kiritilmoqda","Уточняется","To be updated"],["📍 Sirdaryo tumani hokimligi binosi","📍 Здание хокимията Сырдарьинского района","📍 Sirdaryo District Khokimiyat building"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy","Сырдарьинский район, ул. Узбекистан, 98","98 O‘zbekiston street, Sirdaryo district"],["🧭 Yo‘l ko‘rsatish","🧭 Проложить маршрут","🧭 Get directions"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
 ].forEach(([u,r,e])=>{D2.ru[u]=r;D2.en[u]=e});
 const PH={ru:'Поиск по махалле или Ф.И.О.',en:'Search by mahalla or name'};
 function lat2cyr(s){
@@ -551,8 +602,12 @@ const RAHBAR=r.items||[], Y=y.items||[], A=a||{};
 /* news */
 const card=x=>{const d=pd(x.sana);return `<article class="nc"><div class="im">${x.rasm?`<img src="${esc(src(x.rasm))}" alt="">`:`<img class="wm" src="${EMBLEM}" alt="">`}</div>
 <div class="box"><div class="row1"><div class="dd"><b>${d.getDate()}</b><small>${OY[d.getMonth()]}</small></div><h3>${TR(x,'sarlavha')}</h3></div><p>${TR(x,'matn')}</p><div class="ft"><span>${dnum(d)}</span><span>${x.teg?TR(x,'teg'):'Yangiliklar'}</span></div></div></article>`};
-$('news').innerHTML=NEWS.slice(0,2).map(card).join('')+`<div class="nlist">${NEWS.slice(2,7).map(x=>{const d=pd(x.sana);return `<div class="ni" title="${esc(x.matn)}"><div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${OYQ[d.getMonth()]}</small></div><h4>“${TR(x,'sarlavha')}”</h4></div>`}).join('')||(NEWS.length<3?`<p style="color:var(--muted);font-size:13.5px">${T.nonews}</p>`:'')}</div>`;
+window.__NEWS=NEWS;$('news').innerHTML=NEWS.slice(0,2).map(card).join('')+`<div class="nlist">${NEWS.slice(2,7).map(x=>{const d=pd(x.sana);return `<div class="ni" title="${esc(x.matn)}"><div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${OYQ[d.getMonth()]}</small></div><h4>“${TR(x,'sarlavha')}”</h4></div>`}).join('')||(NEWS.length<3?`<p style="color:var(--muted);font-size:13.5px">${T.nonews}</p>`:'')}</div>`;
 
+$('news').querySelectorAll('.nc').forEach((el,k)=>el.onclick=()=>openNews(NEWS[k]));
+$('news').querySelectorAll('.ni').forEach((el,k)=>el.onclick=()=>openNews(NEWS[k+2]));
+/* mahalla list for form */
+[...new Set(Y.map(x=>x.mahalla).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=LANG==='uzc'||LANG==='ru'?lat2cyr(m):m;$('mMah').appendChild(o)});
 /* qabul */
 const nextQ=QABUL.find(x=>x.d>=today);
 $('hsQ').textContent=QABUL.filter(x=>x.d>=today).length;
@@ -609,6 +664,12 @@ document.querySelectorAll('a.sl').forEach(a=>a.addEventListener('click',e=>{
  location.href=app;
  setTimeout(()=>{document.removeEventListener('visibilitychange',vis);if(!left&&!document.hidden)window.open(web,'_blank')},1400);
 }));
+
+/* ===== news modal ===== */
+const nm=$('nmodal');
+function openNews(x){ $('nbody').innerHTML=`${x.rasm?`<img src="${esc(src(x.rasm))}" alt="">`:''}<div style="font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase">${fmt(pd(x.sana))} · ${x.teg?TR(x,'teg'):''}</div><h3>${TR(x,'sarlavha')}</h3><p>${TR(x,'matn')}</p>`; applyLang($('nbody')); nm.classList.add('on'); }
+nm.onclick=e=>{if(e.target===nm||e.target.id==='nx')nm.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')nm.classList.remove('on')});
 /* reveal on scroll */
 function reveal(){const els=document.querySelectorAll('.nc,.nlist,.ev,.staff,.yc,.lb,.nextbox,.h');
  if(!('IntersectionObserver' in window)){return}
@@ -619,6 +680,37 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$(
 const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const tt=$('totop');tt.onclick=()=>scrollTo({top:0});
 addEventListener('scroll',()=>{const y=scrollY+140;let k=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k));tt.classList.toggle('on',scrollY>600)},{passive:true});
+</script>
+<script src="firebase-config.js"></script>
+<script type="module">
+const C=window.FIREBASE_CONFIG||{}; const READY=!!(C.apiKey&&!String(C.apiKey).startsWith('BU_YERGA'));
+const V='10.12.2', B=`https://www.gstatic.com/firebasejs/${V}/`;
+const MSG={
+ uz:{wait:'⏳ Yuborilmoqda…',ok:n=>`✅ Murojaatingiz qabul qilindi! Raqami: №${n}. Tez orada siz bilan bog‘lanamiz.`,err:'❌ Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring yoki 1093 ga qo‘ng‘iroq qiling.',fill:'Iltimos, barcha maydonlarni to‘ldiring (matn kamida 10 belgi) va rozilik belgisini qo‘ying.',off:'Murojaat qabul qilish tizimi hozir sozlanmoqda. Iltimos, ishonch telefoni 1093 ga qo‘ng‘iroq qiling.'},
+ ru:{wait:'⏳ Отправка…',ok:n=>`✅ Обращение принято! Номер: №${n}. Мы скоро свяжемся с вами.`,err:'❌ Не удалось отправить. Проверьте интернет и попробуйте снова или позвоните 1093.',fill:'Заполните все поля (текст не менее 10 символов) и отметьте согласие.',off:'Система приёма обращений настраивается. Пожалуйста, позвоните на телефон доверия 1093.'},
+ en:{wait:'⏳ Sending…',ok:n=>`✅ Your appeal has been received! Reference: №${n}. We will contact you soon.`,err:'❌ Could not send. Check your connection and try again, or call 1093.',fill:'Please fill in all fields (text at least 10 characters) and tick the consent box.',off:'The appeal system is being set up. Please call the hotline 1093.'}};
+const L=MSG[LANG==='uzc'?'uz':LANG]||MSG.uz; const tx=s=>LANG==='uzc'?lat2cyr(s):s;
+let db=null, F=null;
+async function fb(){ if(db) return; const app=(await import(B+'firebase-app.js')).initializeApp(C); F=await import(B+'firebase-firestore.js'); db=F.getFirestore(app); }
+if(READY){ fb().then(()=>F.getCountFromServer(F.collection(db,'hisob'))).then(s=>{document.getElementById('hsM').textContent=s.data().count}).catch(()=>{document.getElementById('hsM').textContent='0'}); }
+else document.getElementById('hsM').textContent='0';
+const f=document.getElementById('mform'), msg=document.getElementById('mMsg'), btn=document.getElementById('mBtn');
+const show=(t,c)=>{msg.className='mmsg '+(c||'');msg.textContent=tx(t)};
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); const d=Object.fromEntries(new FormData(f));
+  if(d.sayt) return; // bot
+  if(!d.fio||d.fio.trim().length<3||!d.telefon||d.telefon.trim().length<7||!d.matn||d.matn.trim().length<10||!d.rozilik){show(L.fill,'err');return}
+  if(!READY){show(L.off,'err');return}
+  btn.disabled=true; show(L.wait);
+  try{
+    await fb(); const ref=F.doc(F.collection(db,'murojaatlar')); const b=F.writeBatch(db);
+    b.set(ref,{fio:d.fio.trim(),telefon:d.telefon.trim(),mahalla:(d.mahalla||'').slice(0,80),mavzu:(d.mavzu||'').slice(0,80),matn:d.matn.trim(),holat:'yangi',vaqt:F.serverTimestamp(),til:LANG});
+    b.set(F.doc(db,'hisob',ref.id),{vaqt:F.serverTimestamp()});
+    await b.commit(); f.reset(); show(L.ok(ref.id.slice(0,6).toUpperCase()),'ok');
+    const h=document.getElementById('hsM'); const n=parseInt(h.textContent)||0; h.textContent=n+1;
+  }catch(err){console.error(err); show(L.err,'err')}
+  btn.disabled=false;
+});
 </script>
 <script data-goatcounter="https://sirdaryo-yoshlari.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

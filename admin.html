@@ -74,6 +74,7 @@ tr.past td{background:#faf8f3}
   <button data-t="rahbar">Rahbariyat</button>
   <button data-t="yet">Mahalla yetakchilari</button>
   <button data-t="aloqa">Aloqa</button>
+  <button data-t="mur">📨 Murojaatlar <span id="murBadge" style="background:#e11d48;color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;display:none"></span></button>
   <button data-t="stat">📊 Statistika</button>
 </nav>
 <main id="main">
@@ -216,6 +217,10 @@ function render(){
     const s=$('#yS');s.oninput=()=>{yq=s.value;const pos=s.selectionStart;render();const n=$('#yS');n.focus();n.setSelectionRange(pos,pos)};
   }
 
+  if(TAB==='mur'){
+    m.innerHTML=`<div class="bar"><h2>Sayt orqali kelgan murojaatlar</h2><div style="display:flex;gap:8px;flex-wrap:wrap" id="murTop"></div></div><div id="murBody"><div class="card">Yuklanmoqda…</div></div>`;
+    window.MUR_RENDER&&window.MUR_RENDER();
+  }
   if(TAB==='stat'){
     const GC='https://sirdaryo-yoshlari.goatcounter.com';
     const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -277,6 +282,42 @@ document.addEventListener('click',e=>{
     case 'yImg': pickImage(300,u=>{D.YETAKCHI[i].rasm=stageImg(u,'img/rasm');done('Rasm yangilandi')}); break;
   }
 });
+</script>
+<script src="firebase-config.js"></script>
+<script type="module">
+const C=window.FIREBASE_CONFIG||{}; const READY=!!(C.apiKey&&!String(C.apiKey).startsWith('BU_YERGA'));
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+let A,F,db,auth,user=null,ITEMS=[],FILTER='yangi';
+const HOL={yangi:['Yangi','#e11d48'],korildi:['Ko‘rib chiqilmoqda','#d97706'],javob:['Javob berildi','#15803d']};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function init(){ if(db) return; const app=(await import(B+'firebase-app.js')).initializeApp(C); A=await import(B+'firebase-auth.js'); F=await import(B+'firebase-firestore.js'); auth=A.getAuth(app); db=F.getFirestore(app);
+  A.onAuthStateChanged(auth,u=>{user=u; if(u) load(); else {ITEMS=[];badge();} if(document.getElementById('murBody')) render();}); }
+async function load(){ try{ const q=F.query(F.collection(db,'murojaatlar'),F.orderBy('vaqt','desc'),F.limit(500)); const s=await F.getDocs(q); ITEMS=s.docs.map(d=>({id:d.id,...d.data()})); }catch(e){console.error(e); ITEMS=null;} badge(); if(document.getElementById('murBody')) render(); }
+function badge(){ const b=document.getElementById('murBadge'); const n=(ITEMS||[]).filter(x=>x.holat==='yangi').length; b.textContent=n; b.style.display=n?'inline-block':'none'; }
+function dt(v){ const d=v&&v.toDate?v.toDate():null; return d?d.toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
+function render(){
+  const top=document.getElementById('murTop'), body=document.getElementById('murBody'); if(!body) return;
+  if(!READY){ top.innerHTML=''; body.innerHTML=`<div class="help"><b>Murojaatlar tizimi hali ulanmagan.</b> GitHub'dagi <b>firebase-config.js</b> faylida "BU_YERGA_API_KEY" o‘rniga Firebase kalitini qo‘yish kerak.</div>`; return; }
+  if(!user){ top.innerHTML=''; body.innerHTML=`<div class="empty"><h2>Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlar shaxsiy ma’lumot bo‘lgani uchun ularni faqat ruxsat berilgan Google hisobi ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button></div>`;
+    document.getElementById('gIn').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>alert('Kirib bo‘lmadi: '+e.message)); return; }
+  top.innerHTML=`<span class="mini" style="align-self:center">${esc(user.email)}</span><button class="btn lt" id="mR">↻ Yangilash</button><button class="btn lt" id="mOut">Chiqish</button>`;
+  document.getElementById('mR').onclick=()=>{body.innerHTML='<div class="card">Yuklanmoqda…</div>';load()}; document.getElementById('mOut').onclick=()=>A.signOut(auth);
+  if(ITEMS===null){ body.innerHTML=`<div class="help"><b>Ruxsat yo‘q.</b> ${esc(user.email)} hisobi murojaatlarni ko‘ra olmaydi. Ruxsat berilgan hisob bilan kiring.</div>`; return; }
+  const cnt=k=>ITEMS.filter(x=>k==='all'||x.holat===k).length;
+  const L=ITEMS.filter(x=>FILTER==='all'||x.holat===FILTER);
+  body.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${[['yangi','Yangi'],['korildi','Ko‘rib chiqilmoqda'],['javob','Javob berildi'],['all','Barchasi']].map(([k,l])=>`<button class="btn ${FILTER===k?'pr':'lt'}" data-mf="${k}">${l} (${cnt(k)})</button>`).join('')}</div>`+
+   (L.map(x=>`<div class="card" style="border-left:4px solid ${(HOL[x.holat]||HOL.yangi)[1]}">
+     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:16px">${esc(x.fio)}</b> <span class="mini">№${x.id.slice(0,6).toUpperCase()} · ${dt(x.vaqt)}</span></div>
+     <span style="background:${(HOL[x.holat]||HOL.yangi)[1]};color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700">${(HOL[x.holat]||HOL.yangi)[0]}</span></div>
+     <div class="mini" style="margin:6px 0 10px">📞 <a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--g);font-weight:700">${esc(x.telefon)}</a> · 🏠 ${esc(x.mahalla||'—')} · 🏷 ${esc(x.mavzu||'—')}</div>
+     <div style="white-space:pre-line;background:#f6f8fc;border-radius:8px;padding:10px 12px">${esc(x.matn)}</div>
+     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${x.holat!=='korildi'?`<button class="btn lt" data-ms="korildi" data-id="${x.id}">👁 Ko‘rib chiqilmoqda</button>`:''}${x.holat!=='javob'?`<button class="btn lt" data-ms="javob" data-id="${x.id}">✅ Javob berildi</button>`:''}<button class="btn del" data-md="${x.id}">O‘chirish</button></div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--mut)">Bu bo‘limda murojaat yo‘q</div>');
+  body.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.mf;render()});
+  body.querySelectorAll('[data-ms]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await F.updateDoc(F.doc(db,'murojaatlar',b.dataset.id),{holat:b.dataset.ms});ITEMS.find(x=>x.id===b.dataset.id).holat=b.dataset.ms;badge();render()}catch(e){alert('Saqlab bo‘lmadi: '+e.message);b.disabled=false}});
+  body.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{if(!confirm('Murojaat butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.'))return;try{await F.deleteDoc(F.doc(db,'murojaatlar',b.dataset.md));ITEMS=ITEMS.filter(x=>x.id!==b.dataset.md);badge();render()}catch(e){alert('O‘chirib bo‘lmadi: '+e.message)}});
+}
+window.MUR_RENDER=()=>{ if(!READY){render();return} init().then(render).catch(e=>{const b=document.getElementById('murBody'); if(b) b.innerHTML='<div class="help">Firebase yuklanmadi: '+esc(e.message)+'</div>'}); };
+if(READY) init().catch(()=>{});
 </script>
 </body>
 </html>
