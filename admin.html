@@ -290,7 +290,6 @@ document.addEventListener('click',e=>{
   }
 });
 </script>
-<script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 /* Murojaatlar: Google hisobi bilan kirish (OAuth) + Firestore REST */
 (function(){
@@ -310,19 +309,24 @@ async function load(){ ERR=''; try{
   ITEMS=(j||[]).filter(x=>x.document).map((x,k)=>{const f=x.document.fields||{};return{no:k+1,id:x.document.name.split('/').pop(),fio:val(f.fio),telefon:val(f.telefon),mahalla:val(f.mahalla),mavzu:val(f.mavzu),matn:val(f.matn),holat:val(f.holat)||'yangi',vaqt:val(f.vaqt)}}).reverse();
  }catch(e){ERR=e.message;ITEMS=null} badge(); render(); }
 function badge(){const b=document.getElementById('murBadge');if(!b)return;const n=(ITEMS||[]).filter(x=>x.holat==='yangi').length;b.textContent=n;b.style.display=n?'inline-block':'none';}
-function login(){ if(!window.google||!google.accounts){alert('Google kirish moduli yuklanmadi, sahifani yangilang.');return}
-  tc=tc||google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/datastore',callback:r=>{ if(r.error){alert('Kirib bo‘lmadi: '+r.error);return}
-    TOK=r.access_token;EXP=Date.now()+(r.expires_in||3600)*1000;try{sessionStorage.setItem('gtok',JSON.stringify({t:TOK,e:EXP}))}catch(e){} body('<div class="card">Yuklanmoqda…</div>');load();}});
-  tc.requestAccessToken({prompt:''}); }
+function login(){
+  const ru=location.origin+location.pathname;
+  const u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CID,redirect_uri:ru,response_type:'token',scope:'https://www.googleapis.com/auth/datastore',include_granted_scopes:'true',prompt:'select_account',state:'mur'});
+  location.href=u; }
+/* Google'dan qaytganda tokenni olish */
+(function(){ if(location.hash.includes('access_token=')){ const h=new URLSearchParams(location.hash.slice(1)); TOK=h.get('access_token'); EXP=Date.now()+(+h.get('expires_in')||3600)*1000;
+  try{sessionStorage.setItem('gtok',JSON.stringify({t:TOK,e:EXP}))}catch(e){} history.replaceState(null,'',location.pathname);
+  const iv=setInterval(()=>{const b=document.querySelector('[data-t="mur"]'); if(b&&document.getElementById('tabs').style.display==='flex'){clearInterval(iv);b.click()}},300); setTimeout(()=>clearInterval(iv),20000); }
+  else if(location.hash.includes('error=')){ alert('Google orqali kirish bekor qilindi yoki xato: '+new URLSearchParams(location.hash.slice(1)).get('error')); history.replaceState(null,'',location.pathname); } })();
 const body=h=>{const b=document.getElementById('murBody');if(b)b.innerHTML=h};
 function dt(v){if(!v)return'—';const d=new Date(v);return d.toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}
 function render(){
   const top=document.getElementById('murTop'); if(!document.getElementById('murBody')) return;
-  if(!TOK){ top.innerHTML=''; body(`<div class="empty"><h2>📨 Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlarda shaxsiy ma’lumotlar bor, shuning uchun ularni faqat bo‘lim Google hisobi (misteraziko04@gmail.com) ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button><p class="mini" style="margin-top:14px">Birinchi marta kirganda Google “ilova tasdiqlanmagan” deb ogohlantirishi mumkin — <b>Advanced → Go to …</b> ni bosib davom eting (bu sizning o‘z loyihangiz).</p></div>`);
+  if(!TOK){ top.innerHTML=''; body(`<div class="empty"><h2>📨 Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlarda shaxsiy ma’lumotlar bor, shuning uchun ularni faqat bo‘lim Google hisobi (misteraziko04@gmail.com) ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button><p class="mini" style="margin-top:14px">Google sahifasi ochiladi: hisobingizni tanlang. “Google hasn’t verified this app” chiqsa — <b>Advanced</b> → <b>Go to sirdaryo-yoshlari</b> → <b>Continue</b>. Shundan so‘ng shu sahifaga qaytib, murojaatlar jadvali ochiladi.</p></div>`);
     document.getElementById('gIn').onclick=login; return; }
   top.innerHTML=`<input class="search" id="mQ" placeholder="Ism, mahalla yoki matn bo‘yicha qidirish…" value="${esc(Q)}" style="min-width:260px"><button class="btn lt" id="mR">↻ Yangilash</button><button class="btn lt" id="mOut">Chiqish</button>`;
   document.getElementById('mR').onclick=()=>{body('<div class="card">Yuklanmoqda…</div>');load()};
-  document.getElementById('mOut').onclick=()=>{try{google.accounts.oauth2.revoke(TOK,()=>{})}catch(e){} TOK=null;ITEMS=null;sessionStorage.removeItem('gtok');badge();render()};
+  document.getElementById('mOut').onclick=()=>{TOK=null;ITEMS=null;sessionStorage.removeItem('gtok');badge();render()};
   const qi=document.getElementById('mQ'); qi.oninput=()=>{Q=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('mQ');n.focus();n.setSelectionRange(p,p)};
   if(ERR){ body(`<div class="help"><b>${esc(ERR)}</b></div>`); return; }
   if(ITEMS===null){ body('<div class="card">Yuklanmoqda…</div>'); load(); return; }
