@@ -316,6 +316,14 @@ footer .bot .wrap{padding:0 var(--gap)!important}
 .ygrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 @media(max-width:640px){.ygrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:2200px){body{font-size:17px}.h h2{font-size:32px}.hero h1{font-size:64px}}
+footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
+.mapbox{border-radius:14px;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);aspect-ratio:16/10;background:#0b2f6e}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+.mapcap{margin-top:10px;color:#fff;font-weight:600;font-size:13.5px}.mapcap span{font-weight:400;color:#d6e0f3}
+.mapbtn{display:inline-flex;margin-top:8px;background:#fff;color:var(--blue);font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px}
+.mapbtn:hover{text-decoration:none!important;transform:translateY(-1px)}
+@media(max-width:1000px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){footer .wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -429,6 +437,10 @@ footer .bot .wrap{padding:0 var(--gap)!important}
     </div>
     <div><h5>Bog‘lanish</h5><ul>
       <li class="dyn">📍 <span id="aAdr"></span></li><li class="dyn">☎ <span id="aTel"></span></li><li>✆ Ishonch telefoni: 1093</li><li>✉ <span id="aMail"></span></li><li class="dyn">🕘 <span id="aVaqt"></span></li></ul></div>
+    <div class="fmap"><h5>Xaritada</h5>
+      <div class="mapbox"><iframe loading="lazy" title="Sirdaryo tumani hokimligi xaritada" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sirdaryo+tumani+hokimligi,+O%CA%BBzbekiston+ko%CA%BBchasi+98,+Sirdaryo&z=16&output=embed"></iframe></div>
+      <p class="mapcap">📍 Sirdaryo tumani hokimligi binosi<br><span>Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy</span></p>
+      <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&destination=Sirdaryo+tumani+hokimligi,+O%CA%BBzbekiston+ko%CA%BBchasi+98,+Sirdaryo" target="_blank" rel="noopener">🧭 Yo‘l ko‘rsatish</a></div>
     <div><h5>Foydali havolalar</h5><ul>
       <li><a href="https://president.uz" target="_blank" rel="noopener">O‘zbekiston Prezidenti rasmiy sayti</a></li>
       <li><a href="https://gov.uz/oz/yoshlar" target="_blank" rel="noopener">Yoshlar ishlari agentligi</a></li>
@@ -479,7 +491,7 @@ const D2={ru:{},en:{}};
 ["Foydali havolalar","Полезные ссылки","Useful links"],["O‘zbekiston Prezidenti rasmiy sayti","Официальный сайт Президента Узбекистана","Official website of the President of Uzbekistan"],["Qonunchilik ma’lumotlari bazasi","Национальная база данных законодательства","National legislation database"],["Davlat xizmatlari portali","Портал государственных услуг","Public services portal"],
 ["Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart","При использовании материалов ссылка на источник обязательна","Source attribution is required when using materials"],
 ["Mehnat faoliyati","Трудовая деятельность","Work experience"],["Ma’lumoti","Образование","Education"],["Mutaxassisligi","Специальность","Specialty"],["Chet tillari","Иностранные языки","Foreign languages"],["Lavozimda","В должности","In office"],["Davlat mukofoti","Государственная награда","State award"],
-["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
+["Bo‘lim boshlig‘i","Начальник отдела","Head of department"],["Xaritada","На карте","On the map"],["📍 Sirdaryo tumani hokimligi binosi","📍 Здание хокимията Сырдарьинского района","📍 Sirdaryo District Khokimiyat building"],["Sirdaryo tumani, O‘zbekiston ko‘chasi, 98-uy","Сырдарьинский район, ул. Узбекистан, 98","98 O‘zbekiston street, Sirdaryo district"],["🧭 Yo‘l ko‘rsatish","🧭 Проложить маршрут","🧭 Get directions"],["Bosh mutaxassis","Главный специалист","Chief specialist"],["Rasmiy","Официально","Official"],["Mahalla","Махалля","Mahalla"],["Yangilik","Новость","News"]
 ].forEach(([u,r,e])=>{D2.ru[u]=r;D2.en[u]=e});
 const PH={ru:'Поиск по махалле или Ф.И.О.',en:'Search by mahalla or name'};
 function lat2cyr(s){
