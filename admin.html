@@ -344,7 +344,7 @@ function render(){
   document.getElementById('mR').onclick=()=>{ITEMS=null;render()};
   const qi=document.getElementById('mQ'); qi.oninput=()=>{Q=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('mQ');n.focus();n.setSelectionRange(p,p)};
   if(ERR){ body(`<div class="help"><b>${esc(ERR)}</b></div>`); return; }
-  if(ITEMS===null){ body('<div class="card">Yuklanmoqda…</div>'); load(); return; }
+  if(ITEMS===null){ body('<div class="card">Yuklanmoqda… (birinchi marta 10–20 soniya ketishi mumkin)</div>'); load(); return; }
   const cnt=k=>ITEMS.filter(x=>k==='all'||x.holat===k).length, ql=Q.toLowerCase();
   const L=ITEMS.filter(x=>(FILTER==='all'||x.holat===FILTER)&&(!ql||(x.fio+' '+x.mahalla+' '+x.matn+' '+x.telefon).toLowerCase().includes(ql)));
   body(`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${[['all','Barchasi'],['yangi','Yangi'],['korildi','Ko‘rib chiqilmoqda'],['javob','Javob berildi']].map(([k,l])=>`<button class="btn ${FILTER===k?'pr':'lt'}" data-mf="${k}">${l} (${cnt(k)})</button>`).join('')}</div>
