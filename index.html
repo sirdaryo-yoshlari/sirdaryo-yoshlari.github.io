@@ -491,7 +491,7 @@ footer .wrap{grid-template-columns:1.2fr .9fr 1.3fr .9fr}
       <li><a href="https://lex.uz" target="_blank" rel="noopener">Qonunchilik ma’lumotlari bazasi</a></li>
       <li><a href="https://my.gov.uz" target="_blank" rel="noopener">Davlat xizmatlari portali</a></li></ul></div>
   </div>
-  <div class="bot"><div class="wrap"><span>© <span id="yr"></span> Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi</span><span>Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart</span></div></div>
+  <div class="bot"><div class="wrap"><span>© <span id="yr"></span> Yoshlar ishlari agentligi Sirdaryo tumani bo‘limi</span><span>Ma’lumotlardan foydalanishda manba ko‘rsatilishi shart<small class="notr" style="display:block;font-size:11px;opacity:.6;margin-top:3px;text-align:right">by A.Azimboyev</small></span></div></div>
 </footer>
 
 <div class="modal" id="modal"><div class="mb"><button class="x" id="mx" aria-label="Yopish">×</button><img id="mImg" alt=""><div class="c"><div id="mNo" class="dyn" style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase"></div><h3 id="mName" class="dyn"></h3><dl id="mDl" class="dyn"></dl></div></div></div>
@@ -702,8 +702,20 @@ f.addEventListener('submit',async e=>{
   if(!d.fio||d.fio.trim().length<3||!d.telefon||d.telefon.trim().length<7||!d.matn||d.matn.trim().length<10||!d.rozilik){show(L.fill,'err');return}
   btn.disabled=true; show(L.wait);
   const id=rid(), P='projects/sirdaryo-yoshlari/databases/(default)/documents';
+  let enc;
+  try{
+    const kj=await (await fetch('kalit.json?t='+Date.now())).json();
+    const pub=await crypto.subtle.importKey('jwk',kj.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['wrapKey']);
+    const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const pl=JSON.stringify({fio:d.fio.trim().slice(0,100),telefon:d.telefon.trim().slice(0,30),mahalla:(d.mahalla||'').slice(0,80),mavzu:(d.mavzu||'').slice(0,80),matn:d.matn.trim().slice(0,3000),til:LANG});
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(pl));
+    const wk=await crypto.subtle.wrapKey('raw',ak,pub,{name:'RSA-OAEP'});
+    const B=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+    enc={d:B(ct),k:B(wk),iv:B(iv)};
+  }catch(err){console.error(err);show(L.err,'err');btn.disabled=false;return}
   const body={writes:[
-    {update:{name:`${P}/murojaatlar/${id}`,fields:{fio:S(d.fio.trim().slice(0,100)),telefon:S(d.telefon.trim().slice(0,30)),mahalla:S((d.mahalla||'').slice(0,80)),mavzu:S((d.mavzu||'').slice(0,80)),matn:S(d.matn.trim().slice(0,3000)),holat:S('yangi'),til:S(LANG)}},
+    {update:{name:`${P}/mur2/${id}`,fields:{d:S(enc.d),k:S(enc.k),iv:S(enc.iv)}},
      updateTransforms:[{fieldPath:'vaqt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}},
     {update:{name:`${P}/hisob/${id}`,fields:{}},updateTransforms:[{fieldPath:'vaqt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]};
   try{

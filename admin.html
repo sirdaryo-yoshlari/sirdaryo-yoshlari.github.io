@@ -291,42 +291,57 @@ document.addEventListener('click',e=>{
 });
 </script>
 <script>
-/* Murojaatlar: Google hisobi bilan kirish (OAuth) + Firestore REST */
+/* Murojaatlar: shifrlangan (RSA+AES). Sayt ochiq kalit bilan shifrlaydi, faqat admin panel (GitHub kaliti bilan) ochadi. */
 (function(){
-const CID='573562290339-fa7cdpk0cf5dc1el3q7v5s2ed98ojoqm.apps.googleusercontent.com';
 const BASE='https://firestore.googleapis.com/v1/projects/sirdaryo-yoshlari/databases/(default)/documents';
 const HOL={yangi:['Yangi','#e11d48'],korildi:['Ko‘rib chiqilmoqda','#d97706'],javob:['Javob berildi','#15803d']};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let TOK=null,EXP=0,ITEMS=null,FILTER='all',Q='',tc=null,ERR='';
-try{const t=JSON.parse(sessionStorage.getItem('gtok')||'null'); if(t&&t.e>Date.now()+60000){TOK=t.t;EXP=t.e}}catch(e){}
-const val=f=>f?(f.stringValue??f.timestampValue??f.integerValue??''):'';
-async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK,...(opt.headers||{})}});
-  if(r.status===401){TOK=null;sessionStorage.removeItem('gtok');throw new Error('Kirish muddati tugadi. Qayta kiring.')}
-  if(r.status===403) throw new Error('Bu Google hisobida murojaatlarni ko‘rish huquqi yo‘q.');
-  if(!r.ok) throw new Error('Xato '+r.status+': '+(await r.text()).slice(0,150)); return r.status===204?null:r.json();}
-async function load(){ ERR=''; try{
-  const j=await api(BASE+':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'murojaatlar'}],orderBy:[{field:{fieldPath:'vaqt'},direction:'ASCENDING'}],limit:2000}})});
-  ITEMS=(j||[]).filter(x=>x.document).map((x,k)=>{const f=x.document.fields||{};return{no:k+1,id:x.document.name.split('/').pop(),fio:val(f.fio),telefon:val(f.telefon),mahalla:val(f.mahalla),mavzu:val(f.mavzu),matn:val(f.matn),holat:val(f.holat)||'yangi',vaqt:val(f.vaqt)}}).reverse();
+const U8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), B64=u=>{u=new Uint8Array(u);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)};
+let PRIV=null,ITEMS=null,FILTER='all',Q='',ERR='',HS={},HSHA=null;
+const val=f=>f?(f.stringValue??f.timestampValue??''):'';
+async function ghGet(p){try{const j=await gh(p+'?t='+Date.now());return{sha:j.sha,o:JSON.parse(b64d(j.content))}}catch(e){if(/404|ruxsati/.test(e.message))return null;throw e}}
+async function ghPut(p,o,sha,msg){const j=await gh(p,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(o,null,1)+'\n'),...(sha?{sha}:{})})});return j.content.sha}
+async function kdf(salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(TOKEN),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function wrapPriv(pk8){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await kdf(salt),pk8);return{salt:B64(salt),iv:B64(iv),data:B64(c)}}
+const imp=pk8=>crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['unwrapKey']);
+async function initKey(){
+  const k=await ghGet('kalit.json'); let local=null; try{local=localStorage.getItem('mur_priv')}catch(e){}
+  if(!k){ // birinchi marta: kalit juftligini yaratish
+    const kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['wrapKey','unwrapKey']);
+    const pub=await crypto.subtle.exportKey('jwk',kp.publicKey), pk8=await crypto.subtle.exportKey('pkcs8',kp.privateKey);
+    await ghPut('kalit.json',{pub:{kty:pub.kty,n:pub.n,e:pub.e,alg:pub.alg,ext:true},priv:await wrapPriv(pk8)},null,'Murojaat shifrlash kaliti');
+    try{localStorage.setItem('mur_priv',B64(pk8))}catch(e){} return imp(pk8);
+  }
+  try{const w=k.o.priv;const pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:U8(w.iv)},await kdf(U8(w.salt)),U8(w.data));
+    try{localStorage.setItem('mur_priv',B64(pk8))}catch(e){} return imp(pk8);}
+  catch(e){ if(local){ // GitHub kaliti almashgan: yangisiga qayta o‘rash
+      const pk8=U8(local); k.o.priv=await wrapPriv(pk8); await ghPut('kalit.json',k.o,k.sha,'Kalitni yangilash'); return imp(pk8);}
+    throw new Error('Murojaatlarni ochish kaliti yangi GitHub kalitiga mos emas. Avval ishlatgan kompyuteringizda admin panelga bir marta kiring.') }
+}
+let LP=null; function load(){return LP||(LP=_load().finally(()=>{LP=null}))}
+async function _load(){ ERR=''; try{
+  if(!PRIV) PRIV=await initKey();
+  const h=await ghGet('murojaat_holat.json'); HS=h?h.o:{}; HSHA=h?h.sha:null;
+  const r=await fetch(BASE+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'mur2'}],orderBy:[{field:{fieldPath:'vaqt'},direction:'ASCENDING'}],limit:2000}})});
+  if(!r.ok) throw new Error('Murojaatlarni yuklab bo‘lmadi ('+r.status+')');
+  const docs=(await r.json()).filter(x=>x.document); const out=[];
+  for(const x of docs){const f=x.document.fields||{},id=x.document.name.split('/').pop();
+    try{const ak=await crypto.subtle.unwrapKey('raw',U8(val(f.k)),PRIV,{name:'RSA-OAEP'},{name:'AES-GCM'},false,['decrypt']);
+      const p=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:U8(val(f.iv))},ak,U8(val(f.d)))));
+      out.push({id,...p,vaqt:val(f.vaqt)});}catch(e){}}
+  out.forEach((x,k)=>{x.no=k+1;x.holat=HS[x.id]||'yangi'});
+  ITEMS=out.filter(x=>x.holat!=='del').reverse();
  }catch(e){ERR=e.message;ITEMS=null} badge(); render(); }
+async function setHol(id,v){HS[id]=v;try{HSHA=await ghPut('murojaat_holat.json',HS,HSHA,'Murojaat holati')}catch(e){const h=await ghGet('murojaat_holat.json');HS={...(h?h.o:{}),[id]:v};HSHA=await ghPut('murojaat_holat.json',HS,h?h.sha:null,'Murojaat holati')}}
 function badge(){const b=document.getElementById('murBadge');if(!b)return;const n=(ITEMS||[]).filter(x=>x.holat==='yangi').length;b.textContent=n;b.style.display=n?'inline-block':'none';}
-function login(){
-  const ru=location.origin+location.pathname;
-  const u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CID,redirect_uri:ru,response_type:'token',scope:'https://www.googleapis.com/auth/datastore',include_granted_scopes:'true',prompt:'select_account',state:'mur'});
-  location.href=u; }
-/* Google'dan qaytganda tokenni olish */
-(function(){ if(location.hash.includes('access_token=')){ const h=new URLSearchParams(location.hash.slice(1)); TOK=h.get('access_token'); EXP=Date.now()+(+h.get('expires_in')||3600)*1000;
-  try{sessionStorage.setItem('gtok',JSON.stringify({t:TOK,e:EXP}))}catch(e){} history.replaceState(null,'',location.pathname);
-  const iv=setInterval(()=>{const b=document.querySelector('[data-t="mur"]'); if(b&&document.getElementById('tabs').style.display==='flex'){clearInterval(iv);b.click()}},300); setTimeout(()=>clearInterval(iv),20000); }
-  else if(location.hash.includes('error=')){ alert('Google orqali kirish bekor qilindi yoki xato: '+new URLSearchParams(location.hash.slice(1)).get('error')); history.replaceState(null,'',location.pathname); } })();
 const body=h=>{const b=document.getElementById('murBody');if(b)b.innerHTML=h};
 function dt(v){if(!v)return'—';const d=new Date(v);return d.toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}
 function render(){
   const top=document.getElementById('murTop'); if(!document.getElementById('murBody')) return;
-  if(!TOK){ top.innerHTML=''; body(`<div class="empty"><h2>📨 Murojaatlarni ko‘rish uchun kiring</h2><p>Murojaatlarda shaxsiy ma’lumotlar bor, shuning uchun ularni faqat bo‘lim Google hisobi (misteraziko04@gmail.com) ko‘ra oladi.</p><button class="btn pr" id="gIn">🔐 Google orqali kirish</button><p class="mini" style="margin-top:14px">Google sahifasi ochiladi: hisobingizni tanlang. “Google hasn’t verified this app” chiqsa — <b>Advanced</b> → <b>Go to sirdaryo-yoshlari</b> → <b>Continue</b>. Shundan so‘ng shu sahifaga qaytib, murojaatlar jadvali ochiladi.</p></div>`);
-    document.getElementById('gIn').onclick=login; return; }
-  top.innerHTML=`<input class="search" id="mQ" placeholder="Ism, mahalla yoki matn bo‘yicha qidirish…" value="${esc(Q)}" style="min-width:260px"><button class="btn lt" id="mR">↻ Yangilash</button><button class="btn lt" id="mOut">Chiqish</button>`;
-  document.getElementById('mR').onclick=()=>{body('<div class="card">Yuklanmoqda…</div>');load()};
-  document.getElementById('mOut').onclick=()=>{TOK=null;ITEMS=null;sessionStorage.removeItem('gtok');badge();render()};
+  top.innerHTML=`<input class="search" id="mQ" placeholder="Ism, mahalla yoki matn bo‘yicha qidirish…" value="${esc(Q)}" style="min-width:260px"><button class="btn lt" id="mR">↻ Yangilash</button>`;
+  document.getElementById('mR').onclick=()=>{ITEMS=null;render()};
   const qi=document.getElementById('mQ'); qi.oninput=()=>{Q=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('mQ');n.focus();n.setSelectionRange(p,p)};
   if(ERR){ body(`<div class="help"><b>${esc(ERR)}</b></div>`); return; }
   if(ITEMS===null){ body('<div class="card">Yuklanmoqda…</div>'); load(); return; }
@@ -336,17 +351,17 @@ function render(){
   <div style="overflow-x:auto"><table class="mtab"><thead><tr><th style="width:56px">№</th><th style="width:200px">F.I.Sh.</th><th style="width:150px">Mahalla</th><th>Murojaat mazmuni</th><th style="width:150px">Telefon</th><th style="width:130px">Sana</th><th style="width:150px">Holat</th><th style="width:60px"></th></tr></thead><tbody>
   ${L.map(x=>{const h=HOL[x.holat]||HOL.yangi;return `<tr class="${x.holat==='yangi'?'new':''}"><td><b>${x.no}</b></td><td><b>${esc(x.fio)}</b></td><td>${esc(x.mahalla||'—')}</td>
    <td><div class="mtopic">${esc(x.mavzu||'')}</div><div class="mtxt">${esc(x.matn)}</div></td>
-   <td><a href="tel:${esc(x.telefon.replace(/[^\d+]/g,''))}" style="color:var(--g);font-weight:700">${esc(x.telefon)}</a></td><td class="mini">${dt(x.vaqt)}</td>
+   <td><a href="tel:${esc(String(x.telefon).replace(/[^\d+]/g,''))}" style="color:var(--g);font-weight:700">${esc(x.telefon)}</a></td><td class="mini">${dt(x.vaqt)}</td>
    <td><select data-ms="${x.id}" style="border-color:${h[1]};color:${h[1]};font-weight:700">${Object.entries(HOL).map(([k,v])=>`<option value="${k}" ${k===x.holat?'selected':''}>${v[0]}</option>`).join('')}</select></td>
-   <td><button class="btn del" data-md="${x.id}" title="O‘chirish">✕</button></td></tr>`}).join('')||'<tr><td colspan="8" style="text-align:center;padding:26px;color:var(--mut)">Murojaat yo‘q</td></tr>'}
-  </tbody></table></div><p class="mini" style="margin-top:8px">Jami: ${ITEMS.length} ta murojaat · № — kelib tushish tartibi</p>`);
+   <td><button class="btn del" data-md="${x.id}" title="O‘chirish">✕</button></td></tr>`}).join('')||'<tr><td colspan="8" style="text-align:center;padding:26px;color:var(--mut)">Hozircha murojaat yo‘q</td></tr>'}
+  </tbody></table></div><p class="mini" style="margin-top:8px">Jami: ${ITEMS.length} ta murojaat · № — kelib tushish tartibi · 🔒 murojaatlar shifrlangan, faqat shu panelda ochiladi</p>`);
   const B=document.getElementById('murBody');
   B.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.mf;render()});
-  B.querySelectorAll('[data-ms]').forEach(s=>s.onchange=async()=>{const id=s.dataset.ms,v=s.value;s.disabled=true;try{await api(`${BASE}/murojaatlar/${id}?updateMask.fieldPaths=holat`,{method:'PATCH',body:JSON.stringify({fields:{holat:{stringValue:v}}})});ITEMS.find(x=>x.id===id).holat=v;badge();render();toast('Holat saqlandi')}catch(e){alert(e.message);s.disabled=false}});
-  B.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{const x=ITEMS.find(i=>i.id===b.dataset.md);if(!confirm(`№${x.no} — ${x.fio} murojaati butunlay o‘chirilsinmi? Qaytarib bo‘lmaydi.`))return;try{await api(`${BASE}/murojaatlar/${x.id}`,{method:'DELETE'});ITEMS=ITEMS.filter(i=>i.id!==x.id);badge();render();toast('O‘chirildi')}catch(e){alert(e.message)}});
+  B.querySelectorAll('[data-ms]').forEach(s=>s.onchange=async()=>{const id=s.dataset.ms,v=s.value;s.disabled=true;try{await setHol(id,v);ITEMS.find(x=>x.id===id).holat=v;badge();render();toast('Holat saqlandi')}catch(e){alert(e.message);s.disabled=false}});
+  B.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{const x=ITEMS.find(i=>i.id===b.dataset.md);if(!confirm(`№${x.no} — ${x.fio} murojaati ro‘yxatdan o‘chirilsinmi?`))return;try{await setHol(x.id,'del');ITEMS=ITEMS.filter(i=>i.id!==x.id);badge();render();toast('O‘chirildi')}catch(e){alert(e.message)}});
 }
 window.MUR_RENDER=render;
-if(TOK) load();
+const iv=setInterval(()=>{if(document.getElementById('tabs').style.display==='flex'&&TOKEN){clearInterval(iv);load()}},500);
 })();
 </script>
 
